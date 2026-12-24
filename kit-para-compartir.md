@@ -1,8 +1,8 @@
 # Kit para compartir — Robots que Bucean Solos v1.4
 
 © 2026 Héctor Valencia. Todos los derechos reservados.
-Enlaces v1.4 (mismo link de siempre). Todo gratis en prueba; servidor y
-pagos preparados pero **aún no encendidos** (ver `servidor/README.md` y
+Enlaces v1.4 (mismo link de siempre). Todo gratis en prueba; servidor
+**encendido compartido** y pagos preparados pero **aún no encendidos** (ver `servidor/README.md` y
 `pagos/KIT-PAGOS.md`). Google encendido; Facebook en registro.
 
 ## Novedades v1.4

@@ -1,9 +1,9 @@
 # Servidor — Robots que Bucean Solos v1.4
 
-© 2026 Héctor Valencia. Estado hoy: **preparado, apagado honesto**. La app
-funciona local y todo gratis en prueba. Nada de esto crea cuentas solo ni
-toca los proyectos de ConsentiDogs o VIVE TAMAULIPAS RP: es un proyecto
-Supabase **separado**, como en tus otras apps.
+© 2026 Héctor Valencia. Estado hoy: **encendido compartido** (2026-12-24,
+aprobado por Héctor): tablas `robots_*` con reglas separadas dentro de su
+servidor Supabase existente, sin tocar las tablas de las otras apps. Todo
+gratis en prueba. Avisos con la app cerrada: aún NO encendidos.
 
 ## Pasos exactos en el navegador (los hace Héctor, ~10 min)
 
@@ -32,7 +32,7 @@ Supabase **separado**, como en tus otras apps.
 
 | Función | Al pegar URL + anon key |
 |---|---|
-| Sincronizar perfil (puntos, favoritos, sellos, adoptados) | ✅ Encendido (tabla `perfiles_sync`) |
+| Sincronizar perfil (puntos, favoritos, sellos, adoptados) | ✅ Encendido (tabla `robots_perfiles_sync`) |
 | Ranking público (nombre de juego, avatar, puntos) | ✅ Encendido (vista `ranking`) |
 | Avisos con la app abierta | ✅ Como hoy (local) |
 | Push con la app **cerrada** | ❌ Requiere pasos extra abajo |
@@ -43,12 +43,12 @@ Supabase **separado**, como en tus otras apps.
 
 1. Generar llaves **VAPID** (par pública/privada). La pública va en la app;
    la privada SOLO en Supabase (Edge Functions → Secrets).
-2. Crear una **Edge Function** `enviar-avisos` que lea `avisos_push`,
+2. Crear una **Edge Function** `enviar-avisos` que lea `robots_avisos_push`,
    revise qué robots favoritos reportaron y envíe el push firmado VAPID.
 3. Programarla con **pg_cron** / Scheduled Functions (ej. cada hora).
 4. Probar con un teléfono real: suscribirse, cerrar la app, forzar envío.
 Honesto: sin estos 4 pasos, prometer «te aviso aunque cierres la app»
-sería mentira; por eso la tabla `avisos_push` solo queda preparada.
+sería mentira; por eso la tabla `robots_avisos_push` solo queda preparada.
 
 ## Costos
 

@@ -123,8 +123,8 @@ fuentes) más:
 - 📈 Memoria de años: `historico.json` real de Argo (muestreo con caveats).
 - 🌀 Huracanes: `huracanes.json`, copia fechada del feed oficial NOAA/NHC
   (dominio público); educativo, no sustituye avisos oficiales SMN/NHC.
-- 🌐 Servidor preparado (`js/server-config.js` vacío = apagado honesto,
-  `servidor/schema.sql` + pasos) y pagos en activación (`pagos/KIT-PAGOS.md`):
+- 🌐 Servidor **encendido compartido** (tablas `robots_*` separadas en el
+  servidor existente de Héctor; `servidor/schema.sql`) y pagos en activación (`pagos/KIT-PAGOS.md`):
   sin cobrar todavía, todo gratis en prueba. Kit de ventas en `kit-ventas.md`.
 
 ## Enlaces v1.4

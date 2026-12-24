@@ -15,7 +15,7 @@
 create extension if not exists pgcrypto;
 
 -- 1) Perfil sincronizado (una fila por instalación, id opaco)
-create table if not exists public.perfiles_sync (
+create table if not exists public.robots_perfiles_sync (
   id          text primary key check (char_length(id) between 16 and 128),
   nombre      text check (nombre is null or char_length(nombre) <= 40),
   avatar      text check (avatar is null or char_length(avatar) <= 16),
@@ -27,35 +27,35 @@ create table if not exists public.perfiles_sync (
 );
 
 -- 2) Ranking público: vista sin datos personales (solo juego)
-create or replace view public.ranking as
+create or replace view public.robots_ranking as
   select nombre, avatar, puntos, actualizado
-  from public.perfiles_sync
+  from public.robots_perfiles_sync
   where nombre is not null and puntos > 0
   order by puntos desc
   limit 100;
 
 -- 3) Avisos push preparados (suscripciones del navegador)
-create table if not exists public.avisos_push (
+create table if not exists public.robots_avisos_push (
   endpoint    text primary key check (char_length(endpoint) <= 1024),
   keys        jsonb not null,           -- p256dh/auth de la suscripción
   favoritos   jsonb not null default '[]'::jsonb,
-  perfil_id   text references public.perfiles_sync(id) on delete set null,
+  perfil_id   text references public.robots_perfiles_sync(id) on delete set null,
   actualizado timestamptz not null default now()
 );
 
 -- Seguridad por fila (RLS) activada en todo
-alter table public.perfiles_sync enable row level security;
-alter table public.avisos_push   enable row level security;
+alter table public.robots_perfiles_sync enable row level security;
+alter table public.robots_avisos_push   enable row level security;
 
 -- Políticas prudentes para anon (llave pública de la app):
 -- Sin SELECT/INSERT/UPDATE/DELETE directos para anon: denegado por RLS.
 -- La escritura va SOLO por funciones que reciben el id opaco y tocan
 -- únicamente esa fila (quien no conoce el código no puede tocarla).
-create or replace function public.guardar_perfil(
+create or replace function public.robots_guardar_perfil(
   p_id text, p_nombre text, p_avatar text, p_puntos integer,
   p_favoritos jsonb, p_sellos jsonb, p_adoptados jsonb)
 returns void language sql security definer set search_path = public as $$
-  insert into public.perfiles_sync
+  insert into public.robots_perfiles_sync
     (id, nombre, avatar, puntos, favoritos, sellos, adoptados, actualizado)
   values (p_id, left(p_nombre,40), left(p_avatar,16),
           greatest(0, least(p_puntos, 10000000)),
@@ -67,29 +67,29 @@ returns void language sql security definer set search_path = public as $$
     adoptados=excluded.adoptados, actualizado=now();
 $$;
 
-create or replace function public.guardar_aviso(
+create or replace function public.robots_guardar_aviso(
   p_endpoint text, p_keys jsonb, p_favoritos jsonb, p_perfil_id text)
 returns void language sql security definer set search_path = public as $$
-  insert into public.avisos_push (endpoint, keys, favoritos, perfil_id, actualizado)
+  insert into public.robots_avisos_push (endpoint, keys, favoritos, perfil_id, actualizado)
   values (p_endpoint, p_keys, coalesce(p_favoritos,'[]'::jsonb),
-          case when exists (select 1 from public.perfiles_sync where id=p_perfil_id)
+          case when exists (select 1 from public.robots_perfiles_sync where id=p_perfil_id)
                then p_perfil_id else null end, now())
   on conflict (endpoint) do update set
     keys=excluded.keys, favoritos=excluded.favoritos,
     perfil_id=excluded.perfil_id, actualizado=now();
 $$;
 
-revoke all on public.perfiles_sync, public.avisos_push from anon, authenticated;
-grant execute on function public.guardar_perfil(text,text,text,integer,jsonb,jsonb,jsonb) to anon;
-grant execute on function public.guardar_aviso(text,jsonb,jsonb,text) to anon;
+revoke all on public.robots_perfiles_sync, public.robots_avisos_push from anon, authenticated;
+grant execute on function public.robots_guardar_perfil(text,text,text,integer,jsonb,jsonb,jsonb) to anon;
+grant execute on function public.robots_guardar_aviso(text,jsonb,jsonb,text) to anon;
 -- Ranking legible por todos (vista pública, sin datos personales)
-grant select on public.ranking to anon, authenticated;
+grant select on public.robots_ranking to anon, authenticated;
 -- El envío real de push lo hace una Edge Function con service_role
 -- (secreta, solo en el servidor de Supabase, jamás en la app).
 -- Limpieza de filas viejas: manual desde el panel o función programada.
 
 -- Índices para ranking y limpieza
-create index if not exists idx_perfiles_puntos
-  on public.perfiles_sync (puntos desc);
-create index if not exists idx_perfiles_actualizado
-  on public.perfiles_sync (actualizado);
+create index if not exists idx_robots_perfiles_puntos
+  on public.robots_perfiles_sync (puntos desc);
+create index if not exists idx_robots_perfiles_actualizado
+  on public.robots_perfiles_sync (actualizado);

@@ -689,7 +689,7 @@ function bindPreguntas(scope){
    Todo local en este celular. Sin servidor de la app, sin secretos:
    js/auth-config.js solo trae IDs públicos (vacíos = «en registro»). */
 const APP_WEB_URL="https://elthorvalencia-collab.github.io/robots-que-bucea-solos-app/";
-const APP_APK_URL="https://github.com/elthorvalencia-collab/robots-que-bucea-solos-app/releases/download/v1.3/robots-que-bucea-solos.apk";
+const APP_APK_URL="https://github.com/elthorvalencia-collab/robots-que-bucea-solos-app/releases/download/v1.4/robots-que-bucea-solos.apk";
 const AUTH=(typeof window!=="undefined"&&window.RBS_AUTH)||{googleClientId:"",facebookAppId:""};
 const AVATARS=["🤖","🌊","🐢","🦀","🐙","⭐","🧭","🎒"];
 const LS_PROFILES="rbs_v12_profiles",LS_SESSION="rbs_v12_session";
@@ -1716,7 +1716,7 @@ function rankingHTML(){
       nivel:nivelDe(d.points||0)}; }).sort((a,b)=>b.pts-a.pts);
   const medallas=["🥇","🥈","🥉"];
   return '<div class="card"><h2>🏆 Ranking familiar</h2>'+
-  '<p class="small">Entre los perfiles de <b>este celular</b> (sin servidor todavía): cada quien con sus puntos y sellos, separados y privados.</p>'+
+  '<p class="small">Entre los perfiles de <b>este celular</b>: cada quien con sus puntos y sellos, separados y privados. El ranking entre celulares está en tu Perfil (servidor encendido).</p>'+
   filas.map((f,i)=>'<div class="rankrow" style="cursor:default"><span class="medal">'+(medallas[i]||"🤖")+
     '</span><span class="grow"><b>'+profileAvatarHTML(f.p)+" "+esc(f.p.name)+'</b><br>'+
     '<span class="small">'+f.nivel.ico+" "+esc(f.nivel.nombre)+" · 🏅 "+f.sellos+" sellos</span></span>"+
@@ -2023,8 +2023,8 @@ function respaldoHTML(){
   '<p>Descarga tu respaldo y ábrelo en otro celular para llevarte favoritos, adoptados, sellos, puntos y salón. '+
   'El PIN y tu número completo <b>nunca</b> van en el respaldo.</p>'+
   '<p class="small">'+(AUTH.googleClientId||AUTH.facebookAppId?
-    "Entrar con Google/Facebook te identifica en este celular; tus datos siguen guardados localmente hasta que exista servidor, por eso el respaldo es tu puente honesto.":
-    "Google y Facebook están en registro a nombre de Héctor; mientras se encienden, el respaldo es tu puente honesto entre celulares, sin servidor.")+
+    "Entrar con Google te identifica en este celular y el servidor encendido sincroniza tu perfil, favoritos, sellos y puntos; el respaldo sigue siendo tu puente completo entre celulares.":
+    "El servidor encendido sincroniza tu perfil; el respaldo sigue siendo tu puente completo entre celulares.")+
   (d.backupAt?' Último respaldo: '+fechaCorta(d.backupAt)+'.':"")+'</p>'+
   '<div class="btnrow"><button class="btn" id="btnRespaldo">⬇️ Descargar mi respaldo</button>'+
   '<label class="btn secondary" for="importFile">⬆️ Traer un respaldo</label></div>'+
@@ -2734,7 +2734,7 @@ function renderFuentes(){
       '<li>🧪 Oxígeno/clorofila (BGC) solo se muestran si vienen en los datos cargados; si no, la app lo dice.</li>'+
       '<li>🌊 Oleaje/viento: Open-Meteo gratuito es solo uso no comercial y esta app tendrá planes, así que quedó fuera por licencia.</li>'+
       '<li>🔔 Avisos de favoritos: al abrir la app y con la app abierta; sin servidor de avisos.</li>'+
-      '<li>👤 Perfiles, favoritos y sellos viven solo en tu celular. Ver <a href="privacidad.html">Privacidad</a> y <a href="eliminacion-datos.html">Eliminación de datos</a>.</li>'+
+      '<li>👤 Perfiles, favoritos y sellos viven en tu celular y, con el servidor encendido, se sincronizan (nombre de juego, avatar, puntos, favoritos y sellos; sin correos, teléfonos ni contraseñas). Ver <a href="privacidad.html">Privacidad</a> y <a href="eliminacion-datos.html">Eliminación de datos</a>.</li>'+
       '<li>🖼️ Las imágenes del robot, la costa y el fondo profundo fueron creadas para esta app; no son fotos copiadas de terceros.</li>'+
       '<li>📖 El diario de cada robot es un relato de esta app construido solo con sus reportes reales; la edad y el próximo reporte son estimaciones marcadas.</li>'+
       '<li>🏫 El QR del salón se genera en tu propio celular, sin servicios externos; el ranking familiar es entre perfiles de este celular.</li>'+
@@ -3272,7 +3272,7 @@ async function syncServidor14(){
     "Content-Type":"application/json","Prefer":"resolution=merge-duplicates"};
   const ctrl=new AbortController(); const id=setTimeout(()=>ctrl.abort(),12000);
   try{
-    const res=await fetch(base+"/rest/v1/rpc/guardar_perfil",{method:"POST",headers,
+    const res=await fetch(base+"/rest/v1/rpc/robots_guardar_perfil",{method:"POST",headers,
       body:JSON.stringify(perfilSyncPayload14()),signal:ctrl.signal});
     if(!res.ok) return {ok:false,motivo:"servidor "+res.status};
     return {ok:true};
@@ -3283,7 +3283,7 @@ async function rankingGlobal14(){
   if(!servidorEncendido()) return null;
   const base=String(SRV.supabaseUrl).replace(/\/+$/,"");
   try{
-    const r=await fetchTimeout(base+"/rest/v1/ranking?select=nombre,avatar,puntos&order=puntos.desc&limit=10",9000);
+    const r=await fetchTimeout(base+"/rest/v1/robots_ranking?select=nombre,avatar,puntos&order=puntos.desc&limit=10",9000);
     if(!r.ok) return null;
     const rows=await r.json();
     return Array.isArray(rows)?rows:null;
