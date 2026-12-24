@@ -556,6 +556,7 @@ let currentScreen="inicio";
 function showScreen(name,push=true){
   if(name!==currentScreen&&"speechSynthesis" in window){ try{speechSynthesis.cancel();}catch(e){} }
   if(name!=="ficha"&&typeof diveAnim!=="undefined"&&diveAnim){ cancelAnimationFrame(diveAnim); diveAnim=null; }
+  if(name!=="juego"&&typeof stopMiniJuego==="function") stopMiniJuego();
   currentScreen=name;
   document.body.classList.toggle("compact",name!=="inicio");
   document.querySelectorAll("section.screen").forEach(s=>s.classList.toggle("active",s.id==="screen-"+name));
@@ -705,10 +706,20 @@ function loadProfileData(id){ const d=Object.assign(blankProfileData(),loadJSONK
   d.favorites=d.favorites.filter(x=>typeof x==="string"&&/^\d{7}$/.test(x));
   for(const k of ["stamps","challengeLog","adopted","missionsDone","weeklyLog","teacher","settings"])
     if(!d[k]||typeof d[k]!=="object"||Array.isArray(d[k])) d[k]={};
+  for(const pn of Object.keys(d.adopted)){
+    const a=d.adopted[pn];
+    if(!a||typeof a!=="object"||Array.isArray(a)) d.adopted[pn]={apodo:"Robot "+pn};
+    else a.apodo=String(a.apodo||("Robot "+pn)).slice(0,40);
+  }
+  if(!d.challengeLog||typeof d.challengeLog!=="object") d.challengeLog={};
   if(typeof d.points!=="number"||!isFinite(d.points)) d.points=0;
   if(typeof d.streak!=="number"||!isFinite(d.streak)) d.streak=0;
   return d; }
-function getProfiles(){ const p=loadJSONKey(LS_PROFILES,[]); return Array.isArray(p)?p:[]; }
+function getProfiles(){ const p=loadJSONKey(LS_PROFILES,[]);
+  return Array.isArray(p)?p.filter(x=>x&&typeof x==="object"&&typeof x.id==="string"&&x.id)
+    .map(x=>({id:x.id,name:String(x.name||"Invitado").slice(0,40),type:x.type||"guest",
+      avatar:x.avatar||"🤖",photo:x.photo||null,phone:x.phone,waLast4:x.waLast4,
+      pinHash:x.pinHash,pinSalt:x.pinSalt,created:x.created})):[]; }
 function saveProfiles(p){ saveJSONKey(LS_PROFILES,p); }
 function persistProfileData(){ if(state.profile) saveJSONKey(profileDataKey(state.profile.id),state.profileData); }
 function waMask(phone){ const d=String(phone||"").replace(/\D/g,""); return d.length>=4?"••• "+d.slice(-4):"•••"; }
@@ -892,7 +903,8 @@ const STAMPS={
   "robot-del-dia":["🤖","Robot del día","Visitaste al robot del día"],
   "reto-escuela":["🎒","Reto de escuela","Completaste un reto del modo escuela"],
   "explorador-mapa":["🗺️","Explorador del mapa","Abriste el mapa de los robots"],
-  "buceo":["🤿","Buceo con robot","Abriste la ficha de un robot para bucear con él"]
+  "buceo":["🤿","Buceo con robot","Abriste la ficha de un robot para bucear con él"],
+  "mini-juego":["🎮","Mini juego del Golfo","Jugaste Atrapa el reporte hasta el final"]
 };
 function awardStamp(key){
   const d=state.profileData; if(!d||!STAMPS[key]||d.stamps[key]) return;
@@ -1053,6 +1065,7 @@ function bindEscuela(scope){
     toast(ok?"🎉 ¡Correcto! +10 puntos":"🤖 Casi: era el robot "+reto.correct);
     if(currentScreen==="inicio") renderInicio();
     if(currentScreen==="perfil") renderPerfil();
+    if(currentScreen==="juego") renderJuego();
   }));
 }
 
@@ -1695,7 +1708,7 @@ function nivelBarHTML(){
       "¡Nivel máximo! Eres Leyenda del Golfo 👑")+
     ' · 🔥 Racha: '+fmt0(d.streak||0)+' días</p></div>';
 }
-function juegoResumenHTML(){
+function juegoResumenHTML(enJuego){
   const d=state.profileData; const n=nivelDe(d.points||0);
   const listas=MISIONES.filter(m=>!(d.missionsDone&&d.missionsDone[m.id])&&m.ok(d)).length;
   return '<div class="card hero-img"><img src="img/fondo-profundo.jpg" alt="Fondo del océano profundo con un robot a lo lejos, imagen original de la app" loading="lazy">'+
@@ -1704,11 +1717,18 @@ function juegoResumenHTML(){
   '<p>Misiones, reto semanal, álbum de sellos y ranking familiar. '+
   (listas?"Tienes <b>"+listas+(listas===1?" misión lista":" misiones listas")+"</b> para reclamar puntos.":
     "Completa misiones con robots reales y sube de nivel.")+'</p>'+
-  '<button class="btn block goJuego">🎮 Entrar al juego</button></div></div>';
+  (enJuego?'<button class="btn block" id="goMini">🎮 JUGAR AHORA: Atrapa el reporte</button>'
+          :'<button class="btn block goJuego">🎮 Entrar al juego</button>')+'</div></div>';
 }
 function bindJuegoResumen(scope){
   const b=scope.querySelector(".goJuego");
   if(b) b.addEventListener("click",()=>{ vibra(); showScreen("juego"); renderJuego(); });
+  const m=scope.querySelector("#goMini");
+  if(m) m.addEventListener("click",()=>{ vibra();
+    const card=document.querySelector("#miniCard");
+    if(card) card.scrollIntoView({behavior:"smooth",block:"start"});
+    const play=document.querySelector("#miniPlay");
+    if(play) setTimeout(()=>play.focus(),450); });
 }
 function rankingHTML(){
   const filas=getProfiles().map(p=>{ const d=loadProfileData(p.id);
@@ -1722,11 +1742,156 @@ function rankingHTML(){
     '<span class="small">'+f.nivel.ico+" "+esc(f.nivel.nombre)+" · 🏅 "+f.sellos+" sellos</span></span>"+
     '<b>⭐ '+fmt0(f.pts)+'</b></div>').join("")+'</div>';
 }
+
+/* ---------- Mini juego jugable: Atrapa el reporte ----------
+   Juego original de Héctor Valencia. Toca o arrastra para mover el robot,
+   atrapa burbujas de reporte ⭐ y esquiva medusas 🪼. 3 vidas, niveles de
+   velocidad, sonido y fin con VOLVER A JUGAR. Los puntos del perfil se
+   topan a 20 por día para que no se puedan farmear. */
+let miniGame=null;
+function miniCapHoy(){
+  const d=state.profileData; const hoy=diaEnTampico(new Date().toISOString());
+  const log=(d.miniLog&&d.miniLog[hoy])||0;
+  return Math.max(0,20-log);
+}
+function miniJuegoHTML(){
+  const cap=miniCapHoy();
+  return '<div class="card" id="miniCard"><span class="badge">🎮 MINI JUEGO</span>'+
+  '<h2>Atrapa el reporte 🤖⭐</h2>'+
+  '<p>Mueve tu robot tocando o arrastrando en el agua. Atrapa las burbujas de reporte ⭐, '+
+  'esquiva las medusas 🪼. Tienes <b>3 vidas</b> y <b>45 segundos</b>; cada 10 burbujas sube el nivel y la velocidad.</p>'+
+  '<div class="grid" style="grid-template-columns:repeat(4,1fr)">'+
+  '<div class="stat"><div class="num" id="miniScore">0</div><div class="lab">⭐ burbujas</div></div>'+
+  '<div class="stat"><div class="num" id="miniLives">❤️❤️❤️</div><div class="lab">vidas</div></div>'+
+  '<div class="stat"><div class="num" id="miniTime">45</div><div class="lab">⏱️ segundos</div></div>'+
+  '<div class="stat"><div class="num" id="miniLevel">1</div><div class="lab">🌊 nivel</div></div></div>'+
+  '<canvas id="miniCanvas" width="640" height="760" style="width:100%;height:auto;display:block;border-radius:16px;border:1px solid var(--line);background:linear-gradient(180deg,#0b6ea8,#032033);touch-action:none" aria-label="Mini juego Atrapa el reporte"></canvas>'+
+  '<p class="small" id="miniMsg">'+(cap>0?
+    'Al terminar, tus burbujas se convierten en puntos de tu perfil (hoy puedes ganar hasta <b>'+cap+' más</b> con el mini juego).':
+    'Hoy ya ganaste el máximo de puntos del mini juego; sigue jugando por diversión y por tu récord.')+'</p>'+
+  '<button class="btn block" id="miniPlay" style="font-size:22px;min-height:64px">▶️ JUGAR</button></div>';
+}
+function stopMiniJuego(){
+  if(miniGame&&miniGame.raf) cancelAnimationFrame(miniGame.raf);
+  if(miniGame) miniGame.running=false;
+  miniGame=null;
+}
+function bindMiniJuego(scope){
+  const cv=scope.querySelector("#miniCanvas"), play=scope.querySelector("#miniPlay");
+  if(!cv||!play) return;
+  const ctx=cv.getContext("2d");
+  const W=cv.width,H=cv.height;
+  const drawIdle=()=>{
+    ctx.clearRect(0,0,W,H);
+    const g=ctx.createLinearGradient(0,0,0,H);
+    g.addColorStop(0,"#0e7ab5"); g.addColorStop(1,"#032033");
+    ctx.fillStyle=g; ctx.fillRect(0,0,W,H);
+    ctx.font="90px system-ui"; ctx.textAlign="center";
+    ctx.fillText("🤖",W/2,H-110);
+    ctx.font="54px system-ui";
+    ctx.fillText("⭐",W/2-130,150); ctx.fillText("🫧",W/2+130,210); ctx.fillText("🪼",W/2+40,320);
+    ctx.fillStyle="#fff"; ctx.font="800 40px system-ui";
+    ctx.fillText("Toca JUGAR",W/2,90);
+  };
+  drawIdle();
+  play.addEventListener("click",()=>{
+    vibra(); stopMiniJuego();
+    const g=miniGame={running:true,raf:null,score:0,lives:3,level:1,
+      x:W/2,items:[],last:performance.now(),spawn:0,ends:performance.now()+45000,invuln:0};
+    play.textContent="🎮 Jugando… toca el agua para moverte";
+    play.disabled=true;
+    const hud=()=>{
+      const set=(id,v)=>{const e=scope.querySelector(id); if(e) e.textContent=v;};
+      set("#miniScore",g.score);
+      set("#miniLives","❤️".repeat(Math.max(0,g.lives))||"💔");
+      set("#miniTime",Math.max(0,Math.ceil((g.ends-performance.now())/1000)));
+      set("#miniLevel",g.level);
+    };
+    const finish=()=>{
+      if(!g.running) return;
+      g.running=false; if(g.raf) cancelAnimationFrame(g.raf);
+      const d=state.profileData; const hoy=diaEnTampico(new Date().toISOString());
+      d.miniLog=d.miniLog||{};
+      const gana=Math.min(g.score,miniCapHoy());
+      if(gana>0){ d.points=(d.points||0)+gana; d.miniLog[hoy]=(d.miniLog[hoy]||0)+gana; }
+      d.miniBest=Math.max(d.miniBest||0,g.score);
+      persistProfileData(); awardStamp("mini-juego");
+      sonido(g.lives>0?[523,659,784,1046]:[392,330,262]);
+      const msg=scope.querySelector("#miniMsg");
+      if(msg) msg.innerHTML="🏁 <b>Fin del juego:</b> atrapaste <b>"+g.score+" burbujas</b>"+
+        (gana>0?" y ganaste <b>+"+gana+" puntos</b> para tu perfil.":" (hoy ya llegaste al tope de puntos del mini juego).")+
+        " Tu récord: <b>"+d.miniBest+"</b>. Nivel alcanzado: "+g.level+".";
+      play.disabled=false;
+      play.textContent="🔄 VOLVER A JUGAR";
+      hud();
+      ctx.fillStyle="rgba(3,32,51,.72)"; ctx.fillRect(0,0,W,H);
+      ctx.fillStyle="#ffd23f"; ctx.font="900 64px system-ui"; ctx.textAlign="center";
+      ctx.fillText("🏁 ¡Fin!",W/2,H/2-40);
+      ctx.fillStyle="#fff"; ctx.font="800 44px system-ui";
+      ctx.fillText("⭐ "+g.score+" burbujas",W/2,H/2+30);
+      if(gana>0) ctx.fillText("+"+gana+" puntos",W/2,H/2+95);
+      toast("🎮 Mini juego terminado: "+g.score+" burbujas"+(gana>0?", +"+gana+" puntos":""));
+    };
+    const moveTo=clientX=>{
+      const r=cv.getBoundingClientRect();
+      g.x=Math.max(50,Math.min(W-50,(clientX-r.left)/r.width*W));
+    };
+    cv.onpointerdown=e=>{ e.preventDefault(); moveTo(e.clientX); };
+    cv.onpointermove=e=>{ if(e.buttons||e.pointerType==="touch") moveTo(e.clientX); };
+    const loop=now=>{
+      if(!g.running||miniGame!==g) return;
+      const dt=Math.min(50,now-g.last); g.last=now;
+      if(now>=g.ends||g.lives<=0){ finish(); return; }
+      g.spawn-=dt;
+      if(g.spawn<=0){
+        g.spawn=Math.max(320,780-g.level*70);
+        const jelly=Math.random()<0.24;
+        g.items.push({x:50+Math.random()*(W-100),y:-50,
+          v:(2.1+g.level*0.45+Math.random()*1.1)*(jelly?0.9:1),jelly});
+      }
+      ctx.clearRect(0,0,W,H);
+      const grad=ctx.createLinearGradient(0,0,0,H);
+      grad.addColorStop(0,"#0e7ab5"); grad.addColorStop(1,"#032033");
+      ctx.fillStyle=grad; ctx.fillRect(0,0,W,H);
+      ctx.font="30px system-ui"; ctx.textAlign="center";
+      for(let i=0;i<14;i++){
+        const bx=(i*97)%W, by=H-((now/28+i*83)%H);
+        ctx.fillText("🫧",bx,by);
+      }
+      const ry=H-105;
+      g.items=g.items.filter(it=>{
+        it.y+=it.v*dt/16.7;
+        ctx.font="58px system-ui";
+        ctx.fillText(it.jelly?"🪼":"⭐",it.x,it.y);
+        const hit=Math.abs(it.x-g.x)<72&&Math.abs(it.y-ry)<78;
+        if(hit){
+          if(it.jelly){
+            if(now>g.invuln){ g.lives--; g.invuln=now+1200; vibra(); sonido([220,185]); }
+          }else{
+            g.score++; sonido([880]);
+            const nl=1+Math.floor(g.score/10);
+            if(nl>g.level){ g.level=nl; toast("🌊 ¡Nivel "+nl+"! Más rápido"); }
+          }
+          hud(); return false;
+        }
+        return it.y<H+60;
+      });
+      ctx.font="96px system-ui";
+      if(!(now<g.invuln&&Math.floor(now/140)%2)) ctx.fillText("🤖",g.x,ry);
+      hud();
+      g.raf=requestAnimationFrame(loop);
+    };
+    hud();
+    g.raf=requestAnimationFrame(loop);
+  });
+}
+
 function renderJuego(){
   const el=$("#screen-juego"); const d=state.profileData;
   if(!d){ el.innerHTML='<div class="card"><p>Cargando tu juego…</p></div>'; return; }
   const sem=retoSemanal(); const semDone=sem&&d.weeklyLog&&d.weeklyLog[sem.sem];
-  el.innerHTML=juegoResumenHTML()+
+  stopMiniJuego();
+  el.innerHTML=juegoResumenHTML(true)+miniJuegoHTML()+
   '<div class="card"><h2>🎮 Tu aventura en el Golfo</h2>'+nivelBarHTML()+
   '<h3>🗺️ Misiones</h3>'+
   MISIONES.map(m=>{ const hecha=!!(d.missionsDone&&d.missionsDone[m.id]);
@@ -1754,7 +1919,7 @@ function renderJuego(){
   escuelaHTML()+rankingHTML()+
   '<div class="card"><h2>🏅 Álbum de sellos</h2>'+stampsHTML()+'</div>'+
   adoptadosHTML();
-  bindJuegoResumen(el); bindRobotCards(el); bindEscuela(el);
+  bindJuegoResumen(el); bindRobotCards(el); bindEscuela(el); bindMiniJuego(el);
   el.querySelectorAll("[data-mision]").forEach(b=>b.addEventListener("click",()=>{
     vibra(); const m=MISIONES.find(x=>x.id===b.dataset.mision);
     if(!m||(d.missionsDone&&d.missionsDone[m.id])||!m.ok(d)) return;
@@ -2088,7 +2253,7 @@ function renderInicio(){
   const near=c.near; const prox=proximoReporte(near);
   const last=state.lastRobot&&state.robots.get(state.lastRobot);
   el.innerHTML=
-  heroHTML()+entryCardHTML()+robotDelDiaHTML()+adoptadosHTML()+
+  heroHTML()+entryCardHTML()+juegoResumenHTML()+robotDelDiaHTML()+adoptadosHTML()+
   (state.avisosList.length?avisosHTML():"")+
   '<div class="card hero"><span class="badge">📍 EL MÁS CERCANO A TAMPICO</span>'+
     '<h2>🤖 Robot '+esc(near.pn)+'</h2>'+
@@ -2132,7 +2297,7 @@ function renderInicio(){
     ([...state.favorites].some(pn=>!state.robots.has(pn))?
       '<p class="small">Algún favorito no reportó cerca del Golfo en los últimos 45 días; búscalo por su número en Robots.</p>':"")+
     '</div>':"")+
-  escuelaHTML()+juegoResumenHTML()+maestroHTML()+costaHTML()+planesHTML()+installHTML();
+  escuelaHTML()+maestroHTML()+costaHTML()+planesHTML()+installHTML();
   bindHero(el); bindRobotCards(el); bindFav(el); bindPreguntas(el);
   bindJuegoResumen(el); bindMaestro(el);
   bindEntryCard(el); bindRobotDelDia(el); bindEscuela(el); bindInstall(el);
