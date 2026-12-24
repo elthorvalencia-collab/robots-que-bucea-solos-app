@@ -1,0 +1,5 @@
+keys/
+*.keystore
+pass.txt
+*.apk
+*.idsig

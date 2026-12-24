@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Privacidad · Robots que Bucean Solos</title>
+<meta name="description" content="Privacidad de Robots que Bucean Solos: tus perfiles y favoritos viven solo en tu celular.">
+<meta name="theme-color" content="#04263b">
+<link rel="icon" href="icons/icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<style>*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:linear-gradient(180deg,#0a5b8a,#04263b 60%);color:#f2fbff;min-height:100vh}
+main{max-width:680px;margin:auto;padding:24px 18px 44px}img.logo{width:112px;height:112px;border-radius:28px;display:block}
+h1{font-size:2.1rem;line-height:1.08;margin:16px 0 10px}h2{font-size:1.35rem;margin:22px 0 8px}
+p,li{font-size:1.05rem;line-height:1.55;color:#dff4ff}.card{background:rgba(10,68,104,.85);border:1px solid rgba(255,255,255,.2);border-radius:22px;padding:20px;margin:16px 0}
+a{color:#8fe3ff}a.btn{display:block;text-align:center;background:#ffd23f;color:#173042;font-weight:800;font-size:1.15rem;text-decoration:none;padding:17px;border-radius:18px;margin:14px 0;min-height:56px}
+a.secondary{background:#2ee6a8;color:#06382a}small{color:#bfe3f5;line-height:1.5}footer{margin-top:28px;color:#bfe3f5;font-size:.95rem;line-height:1.5}</style>
+</head>
+<body>
+<main>
+<p><a href="index.html">← Volver a la app</a></p>
+
+<h1>Privacidad</h1>
+<div class="card">
+<p><strong>Lo principal:</strong> tus perfiles, favoritos, sellos, puntos, retos y avisos se guardan <b>solo en tu celular</b> (almacenamiento local del navegador/app), separados por perfil. No hay cuentas en un servidor de esta app, no pedimos tu ubicación y no hay publicidad ni rastreadores.</p>
+<h2>Formas de entrar</h2>
+<ul>
+<li><b>Invitado:</b> nombre y avatar, solo en este celular.</li>
+<li><b>Usuario personal con PIN:</b> el PIN nunca se guarda escrito; solo su huella con sal (SHA-256). Nunca sale de tu celular.</li>
+<li><b>WhatsApp:</b> nombre y número guardados solo en este celular; en pantalla solo se ven los últimos 4 dígitos. No enviamos código SMS: no es una verificación, es tu perfil local.</li>
+<li><b>Google / Facebook:</b> cuando estén registrados a nombre de Héctor Valencia, de ellos solo se guardaría en este celular tu perfil local (nombre, correo y foto si los compartes), sin guardar tokens. Mientras tanto el botón dice «en registro», sin fingir acceso.</li>
+</ul>
+<h2>Datos de los robots</h2>
+<p>La app primero lee su propio archivo público <code>data.json</code> (mismo sitio). Si hace falta, consulta los datos públicos del Programa Internacional Argo en su servicio ERDDAP; como ese servidor no manda el permiso que el navegador exige, la consulta pública a veces pasa por un puente público (AllOrigins) o un lector público (r.jina.ai) que solo transportan la consulta. <b>No se manda ningún dato personal, contraseña ni llave</b> en esas consultas. Esos servicios pueden ver la consulta pública y tu dirección IP, como cualquier sitio que visitas.</p>
+<h2>Notificaciones</h2>
+<p>Los avisos de favoritos («ya reportó», «ya toca que suba» — estimación) se revisan <b>al abrir la app y mientras está abierta</b>, solo si das permiso de notificaciones. No hay servidor de avisos: con la app cerrada no prometemos avisos.</p>
+<h2>Tus datos, tus manos</h2>
+<p>En «Mi perfil» puedes <b>descargar tus datos</b> (archivo JSON, sin PIN y sin número completo de WhatsApp) y <b>borrar los datos de tu perfil</b> o eliminar el perfil. Ver también <a href="eliminacion-datos.html">Eliminación de datos</a>.</p>
+</div>
+
+<footer>Robots que Bucean Solos · v1.2 · © 2026 Héctor Valencia. Todos los derechos reservados.<br>
+Datos públicos del Programa Internacional Argo, con crédito en <a href="fuentes.html">Fuentes</a>.</footer>
+</main>
+</body>
+</html>

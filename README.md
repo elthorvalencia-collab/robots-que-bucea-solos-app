@@ -1,0 +1,113 @@
+# Robots que Bucean Solos v1.2
+
+PWA original de **Héctor Valencia** (© 2026) para seguir los robots flotantes
+públicos (Argo) que bucean en el Golfo de México y el mundo, miden el agua y
+reportan por satélite, explicados fácil desde Tampico. Posición = último
+reporte en superficie, **no** ubicación en vivo.
+
+## Cómo se usa
+Servir la carpeta con cualquier servidor estático (o GitHub Pages) y abrir
+`index.html`. También abre como archivo suelto con la foto real de datos
+incluida, pero PWA/perfiles completos van mejor servida por https.
+
+## Datos: orden de carga
+1. Foto real incluida en la app + caché del celular (instantáneo, con fecha).
+2. **`data.json` propio, mismo origen** (lo genera el agente de datos).
+   Si su fecha `generado` es de hace ≤48 h se usa como fuente principal y no
+   se golpea ERDDAP; el botón «Actualizar» también lo lee primero.
+3. Cadena de siempre: ERDDAP de Ifremer directo → puente AllOrigins →
+   lector r.jina.ai → foto/caché con fecha. Solo consultas públicas:
+   sin datos personales, contraseñas ni llaves.
+
+Indicador de frescura/fuente visible arriba, siempre con fecha.
+
+### Formato `data.json` que espera la app (preferido)
+```json
+{
+  "generado": "2026-12-24T12:00:00Z",
+  "fuente": "Programa Internacional Argo vía ERDDAP de Ifremer",
+  "credito": "These data were collected and made freely available by the International Argo Program...",
+  "doi": "10.17882/42182",
+  "golfo": {
+    "superficie": [["4903551", 258, "2026-12-20T04:49:49Z", 20.74, -96.51, 25.3, 36.5]],
+    "profundo":   [["4903551", 258, "2026-12-20T04:49:49Z", 20.74, -96.51, 1998.0]],
+    "perfiles":   {"4903551": {"cycle": 258, "time": "...", "lat": 20.74, "lon": -96.51,
+                    "type": "S2A", "project": "...", "pi": "...", "center": "AO",
+                    "pts": [[1, 25.26, 36.45], [200, 18.1, 36.6]]}},
+    "bgc":        [{"pn": "4903551", "time": "...", "lat": 20.74, "lon": -96.51,
+                    "doxy": 210.5, "doxyUnit": "µmol/kg", "chla": 0.42, "chlaUnit": "mg/m³"}]
+  },
+  "mundo": [["4903551", 258, "2026-12-20T04:49:49Z", 20.74, -96.51]]
+}
+```
+- `superficie`: `[pn, ciclo, ISO, lat, lon, tempSup, psalSup, doxy?, chla?]`
+  (temp/psal pueden ser `null`).
+- `profundo`: `[pn, ciclo, ISO, lat, lon, maxPres]`.
+- `perfiles[].pts`: `[pres, temp, psal]`; se usa antes que bajar el perfil.
+- `bgc`: solo robots con sensores reales de oxígeno/clorofila; si no viene,
+  la app muestra la tarjeta honesta «buscando robots con estos sensores».
+
+La app además es **tolerante**: acepta el formato real del agente de datos
+(`generado`, `fuente` objeto, `credito`, `doi`, arreglos arriba
+`gulf`/`deep`/`world`/`bgc` con `bgc` = `[pn,ciclo,ISO,lat,lon,doxy_umol_kg,chla_mg_m3]`),
+`generated/gulf/deep/world/profiles`
+(estilo foto interna), `golfo` como arreglo de superficie, filas como objetos
+(`{pn|platform_number, cycle|cycle_number, time, lat|latitude, lon|longitude,
+temp, psal, pres|maxPres, doxy, chla}`), `perfiles` como arreglo de objetos
+compactos, y estilo ERDDAP `{table:{columnNames,rows}}` o `{rows:[[...]]}`
+con orden `platform_number,cycle_number,time,latitude,longitude,pres,temp,psal`.
+Mundo estilo índice ERDDAP `[file,date,lat,lon,...]` también se acepta.
+
+## Funciones v1.2
+Todo lo de v1.1 (inicio, mapa Golfo/mundo propio, lista/buscador/filtros,
+cerebro, rankings, comparador, ficha con modo buceo/gráficas/voz/compartir,
+fuentes) más:
+
+- **PWA instalable**: `manifest.webmanifest`, íconos propios desde el logo
+  (192/512/maskable/apple-touch), `sw.js` offline con aviso de actualización,
+  `descarga.html`, `privacidad.html`, `terminos.html`,
+  `eliminacion-datos.html`, `fuentes.html`.
+- **Entrada y perfiles locales separados**: invitado con nombre+avatar,
+  usuario personal con PIN (huella SHA-256 con sal, nunca plano, nunca sale
+  del celular), WhatsApp (número solo local, se ven últimos 4, sin SMS),
+  Google/Facebook vía `js/auth-config.js` (solo IDs públicos; hoy vacíos =
+  botón honesto «en registro»; en WebView Android abre la versión web segura).
+  Favoritos, sellos, puntos, avisos, último robot y reto **por perfil**;
+  favoritos de v1.1 migran al primer perfil sin perderse. Descargar mis
+  datos (JSON sin PIN ni número completo) y borrar datos/perfil.
+- **Avisos de favoritos**: permiso de notificaciones, revisión al abrir y
+  cada 15 min con la app abierta, «ya reportó» y «ya toca que suba»
+  (estimación). Sin servidor de avisos: con la app cerrada no se promete.
+- **Ciencia**: BGC oxígeno/clorofila solo si viene en los datos; modo
+  huracanes educativo con calor real del agua, sin pronósticos propios.
+  Oleaje/viento **fuera por licencia**: Open-Meteo gratuito es solo uso no
+  comercial (datos CC BY 4.0) y esta app tendrá planes/patrocinadores.
+- **Robot del día** determinista desde los datos reales, **modo escuela**
+  con reto diario y sellos por perfil, **tarjeta PNG** propia para
+  WhatsApp/Facebook.
+- **Planes visibles**: Gratis / Vecino $29 / Familia $49 /
+  Negocio-Escuela $149 patrocinador del Golfo, **todo gratis en prueba**,
+  sin cobros ni datos bancarios; espacios patrocinador ejemplo por confirmar.
+- **Kit Play Store** en `play-store/` sin publicar (ver su checklist).
+
+## Estructura (zona app)
+- `index.html` — la app (foto real Argo incluida como respaldo).
+- `manifest.webmanifest`, `sw.js`, `icons/` — PWA e íconos propios.
+- `js/auth-config.js` — IDs públicos de Google/Facebook (vacíos por ahora).
+- `descarga.html`, `privacidad.html`, `terminos.html`,
+  `eliminacion-datos.html`, `fuentes.html` — páginas públicas.
+- `play-store/` — ficha, ícono 512, gráfico 1024×500, privacidad, checklist.
+- `kit-para-compartir.md`, `AUTORIA.md`, `LICENSE` — difusión y derechos.
+- Fuera de esta zona (otros agentes): `data.json`, `scripts/`, `.github/`,
+  `android/`, `keys/`.
+
+## Enlaces previstos v1.2 (se verifican al publicar)
+- App web / iPhone: https://elthorvalencia-collab.github.io/robots-que-bucea-solos-app/
+- APK Android v1.2: https://github.com/elthorvalencia-collab/robots-que-bucea-solos-app/releases/download/v1.2/robots-que-bucea-solos.apk
+
+## Nota INDAUTOR / IMPI
+`AUTORIA.md` deja constancia de autoría y fecha; **no** es registro ante
+INDAUTOR ni IMPI. La consulta informativa en Marcanet 2.0 (2026-12-23/24)
+no encontró «Robots que Bucean Solos» como denominación exacta, sin que eso
+sea dictamen legal. Registrar (obra en INDAUTOR, marca en IMPI) cuando
+Héctor lo decida; no se ha registrado ni pagado nada.
