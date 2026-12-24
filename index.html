@@ -163,8 +163,8 @@ a{color:#8fe3ff}
 .bigavatar{font-size:34px;vertical-align:middle}
 #freshPill{margin:10px 0 0}
 .field{display:block;font-size:16px;font-weight:700;margin:12px 0}
-.field input{display:block;width:100%;min-height:56px;margin-top:6px;border-radius:16px;border:2px solid var(--line);
-  background:rgba(0,0,0,.3);color:#fff;font-size:18px;padding:12px 14px}
+.field input,.field textarea{display:block;width:100%;min-height:56px;margin-top:6px;border-radius:16px;border:2px solid var(--line);
+  background:rgba(0,0,0,.3);color:#fff;font-size:18px;padding:12px 14px;font-family:inherit;box-sizing:border-box}
 .avatarpick{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 12px}
 .avatarpick button{width:56px;height:56px;font-size:28px;border-radius:16px;border:2px solid var(--line);
   background:rgba(255,255,255,.1);cursor:pointer}
@@ -241,7 +241,7 @@ nav.bottom button{font-size:11.5px}
     <div>
       <h1>Robots que <span class="solos">Bucean Solos</span></h1>
       <p class="tagline">La flota mundial de robots que bajan al océano profundo, miden el agua y reportan por satélite.</p>
-      <p class="copyright">© 2026 Héctor Valencia · v1.4 SIN LÍMITES</p>
+      <p class="copyright">© 2026 Héctor Valencia · v1.5 PROPIETARIO</p>
     </div>
     <button class="btn secondary" id="profileChip" aria-label="Mi perfil">🤖 Invitado</button>
   </div>
@@ -689,7 +689,7 @@ function bindPreguntas(scope){
    Todo local en este celular. Sin servidor de la app, sin secretos:
    js/auth-config.js solo trae IDs públicos (vacíos = «en registro»). */
 const APP_WEB_URL="https://elthorvalencia-collab.github.io/robots-que-bucea-solos-app/";
-const APP_APK_URL="https://github.com/elthorvalencia-collab/robots-que-bucea-solos-app/releases/download/v1.4/robots-que-bucea-solos.apk";
+const APP_APK_URL="https://github.com/elthorvalencia-collab/robots-que-bucea-solos-app/releases/download/v1.5/robots-que-bucea-solos.apk";
 const AUTH=(typeof window!=="undefined"&&window.RBS_AUTH)||{googleClientId:"",facebookAppId:""};
 const AVATARS=["🤖","🌊","🐢","🦀","🐙","⭐","🧭","🎒"];
 const LS_PROFILES="rbs_v12_profiles",LS_SESSION="rbs_v12_session";
@@ -1361,7 +1361,7 @@ function renderPerfil(){
   }));
 
   $("#btnDownloadData").onclick=()=>{
-    const payload={app:"Robots que Bucean Solos",version:"1.3",
+    const payload={app:"Robots que Bucean Solos",version:"1.5",
       exportado:new Date().toISOString(),
       perfil:{nombre:p.name,tipo:p.type,avatar:p.avatar,correo:p.email||"",
         whatsapp:p.type==="whatsapp"?waMask(p.phone||p.waLast4):""},
@@ -1405,7 +1405,7 @@ function installHTML(){
   if(standalone) return '<div class="card"><h2>📲 App instalada</h2><p>Ya la traes instalada en este celular. ¡A bucear! 🤖</p></div>';
   return '<div class="card"><h2>📲 Instálala en tu celular</h2>'+
     (deferredInstall?'<button class="btn block" id="btnInstall">Instalar Robots que Bucean Solos</button>':"")+
-    '<p class="small"><b>Android:</b> descarga el APK v1.4 o instala la web desde el menú del navegador («Instalar app»).<br>'+
+    '<p class="small"><b>Android:</b> descarga el APK v1.5 o instala la web desde el menú del navegador («Instalar app»).<br>'+
     '<b>iPhone:</b> abre la app web en Safari, toca Compartir y luego «Agregar a pantalla de inicio».</p>'+
     '<div class="btnrow"><a class="btn secondary" href="descarga.html">⬇️ Página de descarga</a>'+
     '<a class="btn secondary" href="'+APP_WEB_URL+'" target="_blank" rel="noopener">🌐 App web</a></div>'+
@@ -1478,7 +1478,7 @@ function nombreRobot(r){ const ap=apodoDe(r.pn);
 /* ---------- Visual de cine ---------- */
 function heroHTML(){
   return '<div class="card hero-img"><img src="img/hero-robot.jpg" alt="Robot flotante buceando en el Golfo, imagen original de la app" loading="eager">'+
-  '<div class="hero-shade"><span class="badge">✨ v1.4 SIN LÍMITES</span>'+
+  '<div class="hero-shade"><span class="badge">✨ v1.5 PROPIETARIO</span>'+
   '<h2>El Golfo tiene robots trabajando solos, día y noche 🌊</h2>'+
   '<p>Bajan al océano profundo, miden el agua y suben a reportar por satélite. '+
   'Síguelos desde Tampico, adopta el tuyo y aprende jugando.</p>'+
@@ -2035,7 +2035,7 @@ function bindRespaldo(scope){
   const d=state.profileData; const p=state.profile;
   const btn=scope.querySelector("#btnRespaldo");
   if(btn) btn.addEventListener("click",()=>{ vibra();
-    const payload={app:"Robots que Bucean Solos",version:"1.3",tipo:"respaldo-perfil",
+    const payload={app:"Robots que Bucean Solos",version:"1.5",tipo:"respaldo-perfil",
       exportado:new Date().toISOString(),
       perfil:{nombre:p?p.name:"Invitado",tipo:p?p.type:"guest",
         avatar:p?p.avatar:"🤖",correo:(p&&p.email)||""},
@@ -3291,7 +3291,7 @@ async function rankingGlobal14(){
 }
 function servidorHTML14(){
   const on=servidorEncendido();
-  return '<div class="card"><span class="badge '+(on?"green":"")+'">🌐 SERVIDOR Y AVISOS · v1.4</span>'+
+  return '<div class="card"><span class="badge '+(on?"green":"")+'">🌐 SERVIDOR Y AVISOS · v1.5</span>'+
     '<h2>'+(on?"Tu perfil se sincroniza":"Servidor listo para encender")+'</h2>'+
     (on?'<p>✅ Servidor encendido: tu perfil, favoritos, sellos y puntos se pueden sincronizar y el ranking es entre celulares.</p>'+
         '<button class="btn block" id="btnSync14">🔄 Sincronizar ahora</button><div id="rankGlobal14"></div>'
@@ -3357,6 +3357,351 @@ renderCerebro=function(){ _renderCerebro13();
 const _renderPerfil13=renderPerfil;
 renderPerfil=function(){ _renderPerfil13();
   append14("screen-perfil",servidorHTML14()+pagosHTML14(),w=>{bindServidor14(w);bindPagos14(w);}); };
+
+
+/* ================= v1.5: CUENTA DE PROPIETARIO =================
+   👑 Héctor Valencia es el dueño/administrador, aparte de los usuarios.
+   El PIN de dueño vive cifrado SOLO en el servidor (robots_dueno, sin
+   acceso público); en el celular nunca se guarda escrito, solo en
+   memoria mientras la sesión del dueño está abierta. El reclamo es una
+   sola vez: en cuanto Héctor crea su PIN, el registro se cierra. */
+let duenoActivo15=false, duenoPin15=null;
+const CFG15={anuncio:"",patrocinador:{nombre:"",texto:""},
+  planes:{vecino:29,familia:49,negocio:149},cargada:false};
+async function rpc15(nombre,cuerpo){
+  if(!servidorEncendido()) throw new Error("servidor apagado");
+  const base=String(SRV.supabaseUrl).replace(/\/+$/,"");
+  let ultimo=null;
+  for(let intento=0;intento<3;intento++){
+    const ctrl=new AbortController(); const id=setTimeout(()=>ctrl.abort(),12000);
+    try{
+      const r=await fetch(base+"/rest/v1/rpc/"+nombre,{method:"POST",
+        headers:{"apikey":SRV.supabaseAnonKey,"Authorization":"Bearer "+SRV.supabaseAnonKey,
+          "Content-Type":"application/json"},
+        body:JSON.stringify(cuerpo||{}),signal:ctrl.signal});
+      if(!r.ok) throw new Error("servidor "+r.status);
+      const t=await r.text();
+      return t?JSON.parse(t):null;
+    }catch(e){ ultimo=e; await new Promise(res=>setTimeout(res,700*(intento+1))); }
+    finally{ clearTimeout(id); }
+  }
+  throw ultimo||new Error("sin conexión");
+}
+async function cargarConfig15(){
+  if(!servidorEncendido()) return;
+  const base=String(SRV.supabaseUrl).replace(/\/+$/,"");
+  try{
+    const ctrl=new AbortController(); const id=setTimeout(()=>ctrl.abort(),9000);
+    const r=await fetch(base+"/rest/v1/robots_configuracion?select=clave,valor",
+      {headers:{"apikey":SRV.supabaseAnonKey,"Authorization":"Bearer "+SRV.supabaseAnonKey},
+       signal:ctrl.signal});
+    clearTimeout(id);
+    if(!r.ok) return;
+    const rows=await r.json();
+    if(!Array.isArray(rows)) return;
+    for(const row of rows){
+      const v=row&&row.valor;
+      if(row.clave==="anuncio"&&v&&typeof v.texto==="string") CFG15.anuncio=v.texto.slice(0,300);
+      if(row.clave==="patrocinador"&&v&&typeof v==="object")
+        CFG15.patrocinador={nombre:String(v.nombre||"").slice(0,60),
+          texto:String(v.texto||"").slice(0,160)};
+      if(row.clave==="planes"&&v&&typeof v==="object")
+        for(const k of ["vecino","familia","negocio"]){
+          const n=Number(v[k]);
+          if(isFinite(n)&&n>=0&&n<=100000) CFG15.planes[k]=Math.round(n);
+        }
+    }
+    CFG15.cargada=true;
+    if(currentScreen==="inicio") renderInicio();
+    if(currentScreen==="perfil") renderPerfil();
+  }catch(e){ /* sin internet: quedan los valores por defecto, honesto */ }
+}
+function precio15(n){ return "$"+fmt0(n)+"/mes"; }
+/* Planes con precios del dueño (o los de siempre) y patrocinador real */
+const _planesHTML14=planesHTML;
+planesHTML=function(){
+  const plan=(nombre,precio,desc)=>'<div class="plan"><b>'+nombre+'</b>'+
+    '<div class="planprice">'+precio+'</div><span class="small">'+desc+'</span></div>';
+  const pat=CFG15.patrocinador;
+  const patHTML=(pat.nombre||pat.texto)?
+    '<div class="plangrid"><div class="plan sponsor"><b>🤝 '+esc(pat.nombre||"Patrocinador del Golfo")+'</b>'+
+    '<span class="small">'+esc(pat.texto||"Apoya la ciencia del Golfo.")+'</span></div></div>'
+    :'<div class="plangrid">'+[1,2,3].map(i=>'<div class="plan sponsor"><b>TU NEGOCIO AQUÍ</b>'+
+      '<span class="small">Espacio ejemplo '+i+' · por confirmar. Todavía no es un negocio real ni un descuento prometido.</span></div>').join("")+'</div>';
+  return '<div class="card"><span class="badge">💙 PLANES · TODO GRATIS EN PRUEBA</span>'+
+    '<h2>Precios accesibles, por confirmar</h2>'+
+    '<p>Ahorita <b>todo es gratis</b> en la etapa de prueba: sin cobros, sin tarjeta y sin datos bancarios. '+
+    'Estos precios los pone el propietario y se confirman antes de cobrar un peso.</p>'+
+    '<div class="plangrid">'+
+    plan("Gratis","$0","Mapa, robots, robot del día y reto de escuela.")+
+    plan("Vecino",precio15(CFG15.planes.vecino),"Avisos de favoritos y sellos completos.")+
+    plan("Familia",precio15(CFG15.planes.familia),"Perfiles para toda la familia en el celular.")+
+    plan("Negocio-Escuela",precio15(CFG15.planes.negocio),"Patrocinador del Golfo: tu negocio o escuela apoya la ciencia.")+
+    '</div><h3>🤝 Patrocinador del Golfo</h3>'+patHTML+
+    '<p class="small">¿Tienes negocio o escuela en Tampico, Madero o Altamira y quieres apoyar? '+
+    'El plan Negocio-Escuela es para ti cuando se abra; por ahora todo sigue gratis en prueba.</p></div>';
+};
+const _pagosHTML14=pagosHTML14;
+pagosHTML14=function(){
+  const pagos=(SRV.pagos&&typeof SRV.pagos==="object")?SRV.pagos:{};
+  const plan=(clave,nombre,precio)=>{
+    const link=pagos[clave];
+    return '<div class="plan"><b>'+nombre+'</b><div class="planprice">'+precio+'</div>'+
+      (link?'<a class="btn block" href="'+esc(link)+'" target="_blank" rel="noopener">Pagar seguro</a>'
+           :'<button class="btn secondary block" data-pago14="'+clave+'">Pagos en activación</button>')+
+      '<span class="small">Gratis en prueba ahorita.</span></div>';
+  };
+  return '<div class="card"><span class="badge">💙 PAGOS A TU NOMBRE · v1.5</span>'+
+    '<h2>Planes accesibles, sin cobrar todavía</h2>'+
+    '<p>Todo sigue <b>gratis en prueba</b>. Los pagos se activan cuando Héctor complete su cuenta segura de cobro; '+
+    'ningún dato bancario se pide dentro de la app ni por chat.</p>'+
+    '<div class="plangrid">'+plan("vecino","Vecino",precio15(CFG15.planes.vecino))+
+    plan("familia","Familia",precio15(CFG15.planes.familia))+
+    plan("negocio","Negocio-Escuela",precio15(CFG15.planes.negocio))+
+    '<div class="plan"><b>Gratis</b><div class="planprice">$0</div><span class="small">Mapa, robots, robot del día y escuela.</span></div></div></div>';
+};
+/* Insignia de propietario en el encabezado */
+const _syncState14=syncStateFromProfile;
+syncStateFromProfile=function(){
+  _syncState14();
+  const chip=$("#profileChip");
+  if(chip&&duenoActivo15) chip.innerHTML="👑 Propietario · Héctor Valencia";
+};
+/* Botón «Soy el dueño» en la tarjeta de entrada de Inicio */
+const _entryCard14=entryCardHTML;
+entryCardHTML=function(){
+  return _entryCard14().replace(/(id="goPerfil"[^<]*<\/button>)/,
+    '$1<button class="btn block" id="goDueno15">👑 Soy el dueño</button>');
+};
+function anuncioHTML15(){
+  if(!CFG15.anuncio) return "";
+  return '<div class="card"><span class="badge">📣 ANUNCIO DEL PROPIETARIO</span>'+
+    '<p>'+esc(CFG15.anuncio)+'</p></div>';
+}
+/* Espera creciente local tras intentos fallidos (solo cuenta y hora) */
+function duenoBloqueo15(){
+  try{
+    const b=JSON.parse(localStorage.getItem("rbsDuenoIntentos")||"{}");
+    const espera=(b.hasta||0)-Date.now();
+    return espera>0?Math.ceil(espera/1000):0;
+  }catch(e){ return 0; }
+}
+function duenoFallo15(){
+  try{
+    const b=JSON.parse(localStorage.getItem("rbsDuenoIntentos")||"{}");
+    const n=(b.n||0)+1;
+    const seg=n>=3?Math.min(300,Math.pow(2,n-2)*5):0;
+    localStorage.setItem("rbsDuenoIntentos",
+      JSON.stringify({n,hasta:Date.now()+seg*1000}));
+    return seg;
+  }catch(e){ return 0; }
+}
+function duenoOk15(pin){
+  duenoActivo15=true; duenoPin15=pin;
+  try{ localStorage.removeItem("rbsDuenoIntentos"); }catch(e){}
+  syncStateFromProfile();
+}
+function duenoSalir15(){
+  duenoActivo15=false; duenoPin15=null;
+  syncStateFromProfile();
+  toast("👑 Sesión de propietario cerrada.");
+  renderPerfil(); renderInicio();
+}
+function duenoHTML15(){
+  if(duenoActivo15) return panelDuenoHTML15();
+  return '<div class="card"><span class="badge">👑 PROPIETARIO · v1.5</span>'+
+    '<h2>Cuenta del dueño</h2>'+
+    '<p>Esta entrada es solo para <b>Héctor Valencia</b>, propietario y administrador de la app. '+
+    'Los usuarios entran como invitado, con PIN, WhatsApp o Google, arriba.</p>'+
+    '<button class="btn block" id="btnDueno15">👑 Soy el dueño</button>'+
+    '<div id="duenoBox15"></div></div>';
+}
+function panelDuenoHTML15(){
+  const pat=CFG15.patrocinador;
+  return '<div class="card"><span class="badge green">👑 PROPIETARIO · HÉCTOR VALENCIA</span>'+
+    '<h2>Panel del dueño</h2>'+
+    '<p class="small">Solo tú ves este panel. Tu PIN nunca se guarda escrito en el celular; '+
+    'al cerrar la app o tocar «Cerrar sesión» se pide otra vez. Sin datos bancarios aquí.</p>'+
+    '<h3>📊 Tu servidor</h3><div id="duenoStats15"><p class="small">Cargando estadísticas…</p></div>'+
+    '<h3>📣 Anuncio para todos</h3>'+
+    '<form id="formAnuncio15"><label class="field">Texto del anuncio (vacío = sin anuncio)'+
+    '<textarea id="anuncio15" maxlength="300" rows="3" placeholder="Ej. ¡Ya somos más vecinos siguiendo robots!">'+esc(CFG15.anuncio)+'</textarea></label>'+
+    '<button class="btn block" type="submit">Guardar anuncio</button></form>'+
+    '<h3>🤝 Patrocinador del Golfo</h3>'+
+    '<form id="formPat15"><label class="field">Nombre del negocio o escuela'+
+    '<input id="patNombre15" maxlength="60" value="'+esc(pat.nombre)+'" placeholder="Vacío = por confirmar"></label>'+
+    '<label class="field">Texto corto<input id="patTexto15" maxlength="160" value="'+esc(pat.texto)+
+    '" placeholder="Ej. Apoya la ciencia de los niños de Tampico"></label>'+
+    '<button class="btn block" type="submit">Guardar patrocinador</button></form>'+
+    '<h3>💙 Precios de los planes (solo tú los cambias)</h3>'+
+    '<form id="formPlanes15">'+
+    '<label class="field">Vecino ($/mes)<input id="planVecino15" type="number" min="0" max="100000" step="1" value="'+CFG15.planes.vecino+'"></label>'+
+    '<label class="field">Familia ($/mes)<input id="planFamilia15" type="number" min="0" max="100000" step="1" value="'+CFG15.planes.familia+'"></label>'+
+    '<label class="field">Negocio-Escuela ($/mes)<input id="planNegocio15" type="number" min="0" max="100000" step="1" value="'+CFG15.planes.negocio+'"></label>'+
+    '<p class="small">Todo sigue gratis en prueba; estos precios se muestran en Planes.</p>'+
+    '<button class="btn block" type="submit">Guardar precios</button></form>'+
+    '<h3>🔐 Cambiar mi PIN de propietario</h3>'+
+    '<form id="formPin15"><label class="field">PIN nuevo (4 a 12 caracteres)'+
+    '<input type="password" id="pinNuevo15" autocomplete="new-password" minlength="4" maxlength="12" required placeholder="••••"></label>'+
+    '<label class="field">Repite el PIN nuevo'+
+    '<input type="password" id="pinNuevo2_15" autocomplete="new-password" minlength="4" maxlength="12" required placeholder="••••"></label>'+
+    '<button class="btn block" type="submit">Cambiar PIN</button></form>'+
+    '<button class="btn secondary block" id="btnDuenoSalir15">👑 Cerrar sesión de propietario</button></div>';
+}
+async function guardarConfig15(clave,valor,exito){
+  try{
+    const ok=await rpc15("robots_guardar_config",
+      {p_pin:duenoPin15,p_clave:clave,p_valor:valor});
+    if(ok===true){ toast(exito); return true; }
+    toast("⚠️ No se guardó: tu PIN ya no coincide. Cierra sesión y entra otra vez.");
+    return false;
+  }catch(e){
+    toast("⚠️ Sin internet: NO se guardó nada. Revisa tu conexión e inténtalo otra vez.");
+    return false;
+  }
+}
+async function pintarStats15(scope){
+  const box=scope.querySelector("#duenoStats15"); if(!box) return;
+  if(!servidorEncendido()){ box.innerHTML='<p class="small">Servidor apagado.</p>'; return; }
+  const base=String(SRV.supabaseUrl).replace(/\/+$/,"");
+  try{
+    const ctrl=new AbortController(); const id=setTimeout(()=>ctrl.abort(),9000);
+    const r=await fetch(base+"/rest/v1/robots_ranking?select=nombre,avatar,puntos&order=puntos.desc&limit=100",
+      {headers:{"apikey":SRV.supabaseAnonKey,"Authorization":"Bearer "+SRV.supabaseAnonKey},
+       signal:ctrl.signal});
+    clearTimeout(id);
+    if(!r.ok) throw new Error("servidor "+r.status);
+    const rows=await r.json();
+    const lista=Array.isArray(rows)?rows:[];
+    const total=lista.reduce((s,x)=>s+(Number(x.puntos)||0),0);
+    box.innerHTML=
+      '<div class="kv"><span>👥 Usuarios con puntos en el ranking</span><span>'+fmt0(lista.length)+'</span></div>'+
+      '<div class="kv"><span>⭐ Puntos totales</span><span>'+fmt0(total)+'</span></div>'+
+      (lista.length?'<h3>🏆 Top 5</h3>'+lista.slice(0,5).map((x,i)=>
+        '<div class="kv"><span>'+(i+1)+'. '+esc(x.avatar||"🤖")+' '+esc(x.nombre||"Vecino")+
+        '</span><span>'+fmt0(x.puntos||0)+' pts</span></div>').join("")
+        :'<p class="small">Todavía no hay usuarios con puntos sincronizados. En cuanto la gente juegue y sincronice, aquí los ves.</p>');
+  }catch(e){
+    box.innerHTML='<p class="small">⚠️ Sin conexión: no pude leer las estadísticas ahorita.</p>';
+  }
+}
+function bindDueno15(scope){
+  const salir=scope.querySelector("#btnDuenoSalir15");
+  if(salir) salir.addEventListener("click",()=>{ vibra(); duenoSalir15(); });
+  if(duenoActivo15){
+    pintarStats15(scope);
+    const fa=scope.querySelector("#formAnuncio15");
+    if(fa) fa.onsubmit=async e=>{ e.preventDefault();
+      const texto=scope.querySelector("#anuncio15").value.trim().slice(0,300);
+      if(await guardarConfig15("anuncio",{texto},
+        texto?"📣 Anuncio guardado: ya lo ven todos en Inicio":"📣 Anuncio quitado")){
+        CFG15.anuncio=texto; renderInicio(); } };
+    const fp=scope.querySelector("#formPat15");
+    if(fp) fp.onsubmit=async e=>{ e.preventDefault();
+      const nombre=scope.querySelector("#patNombre15").value.trim().slice(0,60);
+      const texto=scope.querySelector("#patTexto15").value.trim().slice(0,160);
+      if(await guardarConfig15("patrocinador",{nombre,texto},
+        nombre?"🤝 Patrocinador guardado":"🤝 Patrocinador en «por confirmar»")){
+        CFG15.patrocinador={nombre,texto}; renderPerfil(); } };
+    const fpl=scope.querySelector("#formPlanes15");
+    if(fpl) fpl.onsubmit=async e=>{ e.preventDefault();
+      const leer=id=>{ const n=Number(scope.querySelector(id).value);
+        return isFinite(n)&&n>=0&&n<=100000?Math.round(n):null; };
+      const vecino=leer("#planVecino15"),familia=leer("#planFamilia15"),negocio=leer("#planNegocio15");
+      if(vecino===null||familia===null||negocio===null){
+        toast("Revisa los precios: números de 0 en adelante."); return; }
+      if(await guardarConfig15("planes",{vecino,familia,negocio},
+        "💙 Precios guardados (todo sigue gratis en prueba)")){
+        CFG15.planes={vecino,familia,negocio}; renderPerfil(); } };
+    const fpin=scope.querySelector("#formPin15");
+    if(fpin) fpin.onsubmit=async e=>{ e.preventDefault();
+      const nuevo=scope.querySelector("#pinNuevo15").value;
+      const nuevo2=scope.querySelector("#pinNuevo2_15").value;
+      if(nuevo.length<4||nuevo.length>12){ toast("El PIN debe ser de 4 a 12 caracteres."); return; }
+      if(nuevo!==nuevo2){ toast("Los PIN no coinciden. Revísalos."); return; }
+      try{
+        const ok=await rpc15("robots_cambiar_pin_dueno",{p_pin:duenoPin15,p_nuevo:nuevo});
+        if(ok===true){ duenoPin15=nuevo; fpin.reset();
+          toast("🔐 PIN de propietario cambiado. Guárdalo bien, socio."); }
+        else toast("⚠️ No se cambió: tu PIN actual ya no coincide.");
+      }catch(err){ toast("⚠️ Sin internet: el PIN NO se cambió."); } };
+    return;
+  }
+  const btn=scope.querySelector("#btnDueno15"); if(!btn) return;
+  btn.addEventListener("click",async()=>{
+    vibra();
+    const box=scope.querySelector("#duenoBox15"); if(!box) return;
+    const espera=duenoBloqueo15();
+    if(espera>0){ box.innerHTML='<p class="small">⏳ Demasiados intentos. Espera '+espera+' segundos y vuelve a tocar «Soy el dueño».</p>'; return; }
+    box.innerHTML='<p class="small">👑 Revisando tu cuenta de propietario…</p>';
+    let reclamado;
+    try{ reclamado=await rpc15("robots_estado_dueno",{}); }
+    catch(e){ box.innerHTML='<p class="small">⚠️ Sin internet: la cuenta de propietario necesita conexión para verificarse. Revisa tu internet e inténtalo otra vez.</p>'; return; }
+    if(reclamado===false){
+      box.innerHTML='<form id="formReclamo15"><h3>👑 Crea tu PIN de propietario</h3>'+
+        '<p class="small">Eres el dueño de esta app, Héctor. Crea tu PIN ahorita: en cuanto lo guardes, '+
+        'el registro de propietario se <b>cierra para siempre</b> y nadie más podrá reclamarse como administrador. '+
+        'Guárdalo bien: sin tu PIN no hay panel del dueño.</p>'+
+        '<label class="field">PIN de propietario (4 a 12 caracteres)'+
+        '<input type="password" id="reclamoPin15" autocomplete="new-password" minlength="4" maxlength="12" required placeholder="••••"></label>'+
+        '<label class="field">Repite tu PIN'+
+        '<input type="password" id="reclamoPin2_15" autocomplete="new-password" minlength="4" maxlength="12" required placeholder="••••"></label>'+
+        '<button class="btn block" type="submit">👑 Crear mi cuenta de propietario</button></form>';
+      box.querySelector("#formReclamo15").onsubmit=async e=>{ e.preventDefault();
+        const pin=box.querySelector("#reclamoPin15").value;
+        const pin2=box.querySelector("#reclamoPin2_15").value;
+        if(pin.length<4||pin.length>12){ toast("El PIN debe ser de 4 a 12 caracteres."); return; }
+        if(pin!==pin2){ toast("Los PIN no coinciden. Revísalos."); return; }
+        try{
+          const ok=await rpc15("robots_reclamar_dueno",{p_pin:pin});
+          if(ok===true){ duenoOk15(pin);
+            toast("👑 ¡Listo, propietario! Tu cuenta quedó creada y el registro cerrado.");
+            renderPerfil(); renderInicio(); }
+          else box.innerHTML='<p class="small">⚠️ La cuenta de propietario ya fue reclamada. '+
+            'Si eres Héctor, entra con tu PIN de propietario tocando otra vez «Soy el dueño».</p>';
+        }catch(err){ toast("⚠️ Sin internet: tu cuenta NO se creó. Inténtalo con conexión."); } };
+    }else{
+      box.innerHTML='<form id="formDueno15"><h3>👑 PIN de propietario</h3>'+
+        '<label class="field">Escribe tu PIN de dueño'+
+        '<input type="password" id="duenoPinInput15" autocomplete="current-password" minlength="4" maxlength="12" required placeholder="••••"></label>'+
+        '<button class="btn block" type="submit">👑 Entrar como propietario</button></form>';
+      box.querySelector("#formDueno15").onsubmit=async e=>{ e.preventDefault();
+        const espera2=duenoBloqueo15();
+        if(espera2>0){ toast("⏳ Espera "+espera2+" segundos por intentos fallidos."); return; }
+        const pin=box.querySelector("#duenoPinInput15").value;
+        try{
+          const ok=await rpc15("robots_verificar_dueno",{p_pin:pin});
+          if(ok===true){ duenoOk15(pin);
+            toast("👑 ¡Bienvenido, propietario Héctor Valencia!");
+            renderPerfil(); renderInicio(); }
+          else{ const seg=duenoFallo15();
+            toast(seg>0?"PIN incorrecto. Espera "+seg+" segundos.":"PIN de propietario incorrecto."); }
+        }catch(err){ toast("⚠️ Sin internet: no pude verificar tu PIN."); } };
+    }
+  });
+}
+const _renderInicio14=renderInicio;
+renderInicio=function(){ _renderInicio14();
+  const el=document.getElementById("screen-inicio");
+  if(el&&CFG15.anuncio){
+    const wrap=document.createElement("div"); wrap.innerHTML=anuncioHTML15();
+    el.insertBefore(wrap,el.firstChild);
+  }
+  const gd=document.querySelector("#screen-inicio #goDueno15");
+  if(gd) gd.addEventListener("click",()=>{ vibra(); showScreen("perfil"); renderPerfil();
+    setTimeout(()=>{ const b=document.querySelector("#btnDueno15");
+      if(b){ b.scrollIntoView({behavior:"smooth",block:"center"}); b.click(); } },350); });
+};
+const _renderPerfil14=renderPerfil;
+renderPerfil=function(){ _renderPerfil14();
+  if(duenoActivo15){
+    const hero=document.querySelector("#screen-perfil .card.hero p.small");
+    if(hero&&!hero.querySelector(".dueno-badge15"))
+      hero.innerHTML+=' <span class="badge green dueno-badge15">👑 Propietario · Héctor Valencia</span>';
+  }
+  append14("screen-perfil",duenoHTML15(),bindDueno15);
+};
+cargarConfig15();
 
 
 function init(){

@@ -93,3 +93,72 @@ create index if not exists idx_robots_perfiles_puntos
   on public.robots_perfiles_sync (puntos desc);
 create index if not exists idx_robots_perfiles_actualizado
   on public.robots_perfiles_sync (actualizado);
+
+-- ================= v1.5: CUENTA DE PROPIETARIO =================
+-- 👑 Solo Héctor Valencia. El PIN vive cifrado (bcrypt vía pgcrypto) en
+-- robots_dueno, SIN acceso anon/authenticated directo. El reclamo es una
+-- sola vez: en cuanto el dueño crea su PIN, el registro se cierra.
+-- robots_configuracion guarda anuncio/patrocinador/planes (lectura
+-- pública; escritura solo con el PIN del dueño verificado en servidor).
+-- Nota: en Supabase pgcrypto vive en el esquema extensions; por eso las
+-- funciones usan search_path = public, extensions para crypt/gen_salt.
+create table if not exists public.robots_configuracion (
+  clave text primary key check (char_length(clave) between 1 and 60),
+  valor jsonb not null default '{}'::jsonb,
+  actualizado timestamptz not null default now()
+);
+create table if not exists public.robots_dueno (
+  id integer primary key check (id = 1),
+  pin_hash text not null,
+  creado timestamptz not null default now()
+);
+alter table public.robots_configuracion enable row level security;
+alter table public.robots_dueno enable row level security;
+revoke all on public.robots_dueno from anon, authenticated;
+grant select on public.robots_configuracion to anon, authenticated;
+create or replace function public.robots_estado_dueno()
+returns boolean language sql security definer
+set search_path = public, extensions as $$
+  select exists (select 1 from public.robots_dueno where id = 1);
+$$;
+create or replace function public.robots_reclamar_dueno(p_pin text)
+returns boolean language plpgsql security definer
+set search_path = public, extensions as $$
+begin
+  if p_pin is null or char_length(p_pin) < 4 or char_length(p_pin) > 12 then return false; end if;
+  if exists (select 1 from public.robots_dueno where id = 1) then return false; end if;
+  insert into public.robots_dueno (id, pin_hash) values (1, crypt(p_pin, gen_salt('bf')));
+  return true;
+end;
+$$;
+create or replace function public.robots_verificar_dueno(p_pin text)
+returns boolean language sql security definer
+set search_path = public, extensions as $$
+  select exists (select 1 from public.robots_dueno where id = 1 and pin_hash = crypt(p_pin, pin_hash));
+$$;
+create or replace function public.robots_guardar_config(p_pin text, p_clave text, p_valor jsonb)
+returns boolean language plpgsql security definer
+set search_path = public, extensions as $$
+begin
+  if not public.robots_verificar_dueno(p_pin) then return false; end if;
+  insert into public.robots_configuracion (clave, valor, actualizado)
+  values (left(p_clave,60), coalesce(p_valor,'{}'::jsonb), now())
+  on conflict (clave) do update set valor = excluded.valor, actualizado = now();
+  return true;
+end;
+$$;
+create or replace function public.robots_cambiar_pin_dueno(p_pin text, p_nuevo text)
+returns boolean language plpgsql security definer
+set search_path = public, extensions as $$
+begin
+  if p_nuevo is null or char_length(p_nuevo) < 4 or char_length(p_nuevo) > 12 then return false; end if;
+  if not public.robots_verificar_dueno(p_pin) then return false; end if;
+  update public.robots_dueno set pin_hash = crypt(p_nuevo, gen_salt('bf')) where id = 1;
+  return true;
+end;
+$$;
+grant execute on function public.robots_estado_dueno() to anon;
+grant execute on function public.robots_reclamar_dueno(text) to anon;
+grant execute on function public.robots_verificar_dueno(text) to anon;
+grant execute on function public.robots_guardar_config(text,text,jsonb) to anon;
+grant execute on function public.robots_cambiar_pin_dueno(text,text) to anon;

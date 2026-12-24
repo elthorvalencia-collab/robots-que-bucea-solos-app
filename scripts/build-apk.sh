@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Compila y firma el APK v1.4 sin Gradle: aapt2 + javac + d8 + zipalign + apksigner.
+# Compila y firma el APK v1.5 sin Gradle: aapt2 + javac + d8 + zipalign + apksigner.
 # © 2026 Héctor Valencia. La llave vive fuera del repo (keys/ local, jamás se sube);
 # nunca se imprime la contraseña. Uso:
 #   KEYSTORE=$PWD/keys/robots.keystore KEY_PASS_FILE=$PWD/keys/pass.txt scripts/build-apk.sh

@@ -1,4 +1,4 @@
-# Robots que Bucean Solos v1.4 SIN LÍMITES
+# Robots que Bucean Solos v1.5 PROPIETARIO
 
 PWA original de **Héctor Valencia** (© 2026) para seguir los robots flotantes
 públicos (Argo) que bucean en el Golfo de México y el mundo, miden el agua y
@@ -58,7 +58,7 @@ compactos, y estilo ERDDAP `{table:{columnNames,rows}}` o `{rows:[[...]]}`
 con orden `platform_number,cycle_number,time,latitude,longitude,pres,temp,psal`.
 Mundo estilo índice ERDDAP `[file,date,lat,lon,...]` también se acepta.
 
-## Funciones v1.4 SIN LÍMITES
+## Funciones v1.5 PROPIETARIO
 - Salto visual de cine: imágenes originales (robot en el Golfo, costa de Tampico,
   fondo profundo), buceo cinematográfico con capas y luz.
 - Cerebro que predice: próximos reportes estimados, deriva promedio y comparación
@@ -116,7 +116,7 @@ fuentes) más:
 - Fuera de esta zona (otros agentes): `data.json`, `scripts/`, `.github/`,
   `android/`, `keys/`.
 
-## Novedades v1.4 SIN LÍMITES
+## Novedades v1.5 PROPIETARIO
 - 🌍 Globo 3D propio en canvas (sin librerías/teselas), flota mundial tocable.
 - 🎙️ Voz que conversa: reconocimiento es-MX del navegador con respaldo de
   botones y respuesta hablada; honesto si el celular no lo soporta.
@@ -129,7 +129,7 @@ fuentes) más:
 
 ## Enlaces v1.4
 - App web / iPhone: https://elthorvalencia-collab.github.io/robots-que-bucea-solos-app/
-- APK Android v1.4: https://github.com/elthorvalencia-collab/robots-que-bucea-solos-app/releases/download/v1.4/robots-que-bucea-solos.apk
+- APK Android v1.5: https://github.com/elthorvalencia-collab/robots-que-bucea-solos-app/releases/download/v1.5/robots-que-bucea-solos.apk
 
 ## Nota INDAUTOR / IMPI
 `AUTORIA.md` deja constancia de autoría y fecha; **no** es registro ante

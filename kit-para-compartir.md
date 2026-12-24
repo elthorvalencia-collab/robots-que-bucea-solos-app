@@ -14,7 +14,7 @@ Enlaces v1.4 (mismo link de siempre). Todo gratis en prueba; servidor
 ## Enlaces
 - App web / iPhone: https://elthorvalencia-collab.github.io/robots-que-bucea-solos-app/
 - Descarga Android e iPhone: https://elthorvalencia-collab.github.io/robots-que-bucea-solos-app/descarga.html
-- APK Android v1.4: https://github.com/elthorvalencia-collab/robots-que-bucea-solos-app/releases/download/v1.4/robots-que-bucea-solos.apk
+- APK Android v1.5: https://github.com/elthorvalencia-collab/robots-que-bucea-solos-app/releases/download/v1.5/robots-que-bucea-solos.apk
 
 ## WhatsApp
 🤖🌊 ¡Nueva versión de **Robots que Bucean Solos** v1.4! Sigue los robots reales que bucean solos en el Golfo de México, ahora en globo 3D, con voz que te lee, memoria de años del mar y modo huracanes educativo. Explicado fácil desde Tampico, todo gratis en prueba: https://elthorvalencia-collab.github.io/robots-que-bucea-solos-app/

@@ -1,4 +1,4 @@
-# Servidor — Robots que Bucean Solos v1.4
+# Servidor — Robots que Bucean Solos v1.5
 
 © 2026 Héctor Valencia. Estado hoy: **encendido compartido** (2026-12-24,
 aprobado por Héctor): tablas `robots_*` con reglas separadas dentro de su
@@ -33,7 +33,7 @@ gratis en prueba. Avisos con la app cerrada: aún NO encendidos.
 | Función | Al pegar URL + anon key |
 |---|---|
 | Sincronizar perfil (puntos, favoritos, sellos, adoptados) | ✅ Encendido (tabla `robots_perfiles_sync`) |
-| Ranking público (nombre de juego, avatar, puntos) | ✅ Encendido (vista `ranking`) |
+| Ranking público (nombre de juego, avatar, puntos) | ✅ Encendido (vista `robots_ranking`) |
 | Avisos con la app abierta | ✅ Como hoy (local) |
 | Push con la app **cerrada** | ❌ Requiere pasos extra abajo |
 | Cobros | ❌ Eso es Mercado Pago: ver `pagos/KIT-PAGOS.md` |
@@ -59,3 +59,18 @@ sería mentira; por eso la tabla `robots_avisos_push` solo queda preparada.
   quieres que nunca se pause), el plan Pro ronda **$25 USD/mes**. Para
   empezar y validar, el gratuito basta; no pagues antes de tener usuarios.
 - Revisa siempre el precio vigente en supabase.com/pricing antes de pagar.
+
+## v1.5: cuenta de propietario 👑
+
+- Tablas nuevas: `robots_configuracion` (anuncio, patrocinador y precios
+  de planes; lectura pública) y `robots_dueno` (PIN del dueño cifrado
+  con bcrypt, **sin acceso público directo**).
+- RPCs: `robots_estado_dueno`, `robots_reclamar_dueno` (una sola vez;
+  al crear el PIN el registro se cierra), `robots_verificar_dueno`,
+  `robots_guardar_config` y `robots_cambiar_pin_dueno`. Todas
+  `security definer` con `search_path = public, extensions` (pgcrypto
+  vive en `extensions` en Supabase).
+- El PIN nunca se guarda escrito en el celular: solo en memoria mientras
+  la sesión del dueño está abierta. Sin datos bancarios en la app.
+- El reclamo lo hace Héctor en su celular (botón «👑 Soy el dueño»);
+  nadie más debe tocarlo antes.
