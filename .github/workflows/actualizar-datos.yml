@@ -1,0 +1,56 @@
+# Robots que Bucean Solos — copia automática de datos Argo (v1.2)
+# © 2026 Héctor Valencia.
+#
+# Cada 6 horas (y a mano con "Run workflow") consulta el ERDDAP público
+# de Ifremer y, solo si data.json cambió de verdad, lo commitea.
+# Si la fuente cae, el script conserva la última copia buena y este
+# workflow termina sin commit. Sin secretos: usa el GITHUB_TOKEN
+# automático con el permiso mínimo (escribir contenido del repo).
+#
+# Ojo: los workflows programados solo corren en la rama por defecto
+# (main) y GitHub puede pausar el horario tras ~60 días sin actividad
+# en el repo; un commit o correrlo a mano lo despierta.
+
+name: Actualizar datos Argo
+
+on:
+  schedule:
+    # Cada 6 horas, al minuto 17 para no pelear con la hora en punto (UTC).
+    - cron: "17 */6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: actualizar-datos
+  cancel-in-progress: false
+
+jobs:
+  actualizar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Traer el repo
+        uses: actions/checkout@v4
+
+      - name: Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Consultar ERDDAP y regenerar data.json si hay datos nuevos
+        run: python3 scripts/actualizar-datos.py
+
+      - name: Commit solo si data.json cambió de verdad
+        run: |
+          if git diff --quiet -- data.json; then
+            echo "Sin cambios reales en data.json; no hay commit."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data.json
+          git commit -m "Datos Argo actualizados ($(date -u +%Y-%m-%dT%H:%MZ))"
+          # Si main se movió mientras corríamos, rebasar y reintentar una vez.
+          git push || { git pull --rebase && git push; }
