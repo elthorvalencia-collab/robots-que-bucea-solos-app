@@ -1,4 +1,4 @@
-# Robots que Bucean Solos — copia automática de datos Argo (v1.2)
+# Robots que Bucean Solos — copia automática de datos Argo (v1.4)
 # © 2026 Héctor Valencia.
 #
 # Cada 6 horas (y a mano con "Run workflow") consulta el ERDDAP público
@@ -42,15 +42,20 @@ jobs:
       - name: Consultar ERDDAP y regenerar data.json si hay datos nuevos
         run: python3 scripts/actualizar-datos.py
 
+      - name: Histórico del Golfo (Argo) y huracanes oficiales (NOAA/NHC)
+        run: |
+          python3 scripts/historico-golfo.py || echo "Histórico: se conserva la copia anterior"
+          python3 scripts/huracanes.py || echo "Huracanes: se conserva la copia anterior"
+
       - name: Commit solo si data.json cambió de verdad
         run: |
-          if git diff --quiet -- data.json; then
-            echo "Sin cambios reales en data.json; no hay commit."
+          if git diff --quiet -- data.json historico.json huracanes.json; then
+            echo "Sin cambios reales en los datos; no hay commit."
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data.json
-          git commit -m "Datos Argo actualizados ($(date -u +%Y-%m-%dT%H:%MZ))"
+          git add data.json historico.json huracanes.json
+          git commit -m "Datos actualizados ($(date -u +%Y-%m-%dT%H:%MZ))"
           # Si main se movió mientras corríamos, rebasar y reintentar una vez.
           git push || { git pull --rebase && git push; }
