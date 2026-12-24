@@ -68,8 +68,9 @@ Mundo estilo índice ERDDAP `[file,date,lat,lon,...]` también se acepta.
   puntos/sonido/vibración, reto semanal, ranking familiar local y álbum de sellos.
 - Escuelas y negocios: panel maestro, código y QR de salón generado en la app,
   tarea imprimible y vitrina de patrocinador ejemplo por confirmar.
-- Cuentas que te siguen: Google en producción a nombre de Héctor, Facebook en
-  registro honesto, respaldo exportar/importar entre celulares sin PIN ni número.
+- Cuentas que te siguen: Google en producción y Facebook registrado a nombre
+  de Héctor (activo para el dueño; para todos cuando Meta verifique el
+  negocio), respaldo exportar/importar entre celulares sin PIN ni número.
 - Precios sin subir: Gratis / Vecino $29 / Familia $49 / Negocio-Escuela $149,
   todo gratis en prueba.
 
@@ -85,8 +86,9 @@ fuentes) más:
 - **Entrada y perfiles locales separados**: invitado con nombre+avatar,
   usuario personal con PIN (huella SHA-256 con sal, nunca plano, nunca sale
   del celular), WhatsApp (número solo local, se ven últimos 4, sin SMS),
-  Google/Facebook vía `js/auth-config.js` (solo IDs públicos; hoy vacíos =
-  botón honesto «en registro»; en WebView Android abre la versión web segura).
+  Google/Facebook vía `js/auth-config.js` (solo IDs públicos ya puestos;
+  Facebook sin publicar en Meta hasta verificación del negocio; en WebView
+  Android abre la versión web segura).
   Favoritos, sellos, puntos, avisos, último robot y reto **por perfil**;
   favoritos de v1.1 migran al primer perfil sin perderse. Descargar mis
   datos (JSON sin PIN ni número completo) y borrar datos/perfil.
@@ -108,7 +110,7 @@ fuentes) más:
 ## Estructura (zona app)
 - `index.html` — la app (foto real Argo incluida como respaldo).
 - `manifest.webmanifest`, `sw.js`, `icons/` — PWA e íconos propios.
-- `js/auth-config.js` — IDs públicos de Google/Facebook (vacíos por ahora).
+- `js/auth-config.js` — IDs públicos de Google/Facebook ya encendidos.
 - `descarga.html`, `privacidad.html`, `terminos.html`,
   `eliminacion-datos.html`, `fuentes.html` — páginas públicas.
 - `play-store/` — ficha, ícono 512, gráfico 1024×500, privacidad, checklist.

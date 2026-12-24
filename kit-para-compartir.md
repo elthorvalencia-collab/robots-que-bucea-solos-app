@@ -3,7 +3,7 @@
 © 2026 Héctor Valencia. Todos los derechos reservados.
 Enlaces v1.4 (mismo link de siempre). Todo gratis en prueba; servidor
 **encendido compartido** y pagos preparados pero **aún no encendidos** (ver `servidor/README.md` y
-`pagos/KIT-PAGOS.md`). Google encendido; Facebook en registro.
+`pagos/KIT-PAGOS.md`). Google encendido; Facebook activo para el dueño (para todos cuando Meta verifique el negocio).
 
 ## Novedades v1.4
 - 🌍 Globo 3D para seguir los robots del Golfo.
