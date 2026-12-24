@@ -1,5 +1,5 @@
-/* Robots que Bucean Solos v1.6 — service worker offline © 2026 Héctor Valencia */
-const VERSION = "v1.6";
+/* Robots que Bucean Solos v1.7 — service worker offline © 2026 Héctor Valencia */
+const VERSION = "v1.7";
 const CACHE = "robots-que-bucea-solos-" + VERSION;
 const SHELL = [
   ".", "index.html", "descarga.html", "privacidad.html", "terminos.html",
