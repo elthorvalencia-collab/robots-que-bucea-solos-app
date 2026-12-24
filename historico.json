@@ -1,0 +1,35 @@
+{
+ "version": 1,
+ "estado": "sin_datos_fuente_no_disponible",
+ "generado": "2026-12-24T09:23:53Z",
+ "fuente": {
+  "nombre": "Programa Internacional Argo vía ERDDAP de Ifremer",
+  "conjunto": "ArgoFloats",
+  "url": "https://erddap.ifremer.fr/erddap",
+  "caja_golfo": {
+   "lat": [
+    18,
+    31
+   ],
+   "lon": [
+    -98,
+    -80
+   ]
+  },
+  "muestreo": "febrero y agosto de cada año, 2010–2026, caja del Golfo lat 18–31, lon -98…-80, muestras con pres <= 10 dbar (aprox. primeros 10 m); promedio por perfil primero y luego promedio/mediana entre perfiles"
+ },
+ "credito": "These data were collected and made freely available by the International Argo Program and the national programs that contribute to it (https://argo.ucsd.edu, https://www.ocean-ops.org). The Argo Program is part of the Global Ocean Observing System.",
+ "doi": "10.17882/42182",
+ "cita": "Argo (2000). Argo float data and metadata from Global Data Assembly Centre (Argo GDAC). SEANOE. https://doi.org/10.17882/42182",
+ "caveat": "Muestreo parcial y educativo: solo los meses indicados de cada año, no todo el archivo Argo. Cada año hay robots distintos, en lugares distintos dentro de la caja del Golfo y con cobertura desigual; un periodo con n chico pesa menos y uno con n=0 es un hueco sin datos, no una temperatura de cero. La temperatura es cerca de la superficie (pres <= 10 dbar), no la piel exacta del mar. Esto NO es una serie climática oficial ni prueba una tendencia: para comparar años, compara el mismo mes (febrero con febrero, agosto con agosto) y tómalo como una foto de lo que midieron los robots que andaban ahí.",
+ "unidadTemp": "°C",
+ "conteos": {
+  "periodos": 0,
+  "periodosConDatos": 0,
+  "perfiles": 0,
+  "muestras": 0,
+  "robotsDistintos": 0
+ },
+ "periodos": [],
+ "nota": "Semilla honesta sin cifras: el 2026-12-24T09:23:53Z la fuente Argo (ERDDAP Ifremer) no respondió o vino vacía (RemoteDisconnected: Remote end closed connection without response tras 3 intentos: https://erddap.ifremer.fr/erddap/tabledap/ArgoFloats.json?platform_number,cycle_number,time,pres,temp&time%3E=2010-02-01T00:00:00Z&time%3C2010-03-01T00:00:00Z&latitude%3E=18&latitude%3C=31&longitude%3E=-98&longitude%3C=-80&pres%3C=10). No hay temperaturas inventadas; la próxima corrida buena reemplaza este archivo sola."
+}

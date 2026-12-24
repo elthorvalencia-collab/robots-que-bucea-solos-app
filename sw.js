@@ -1,10 +1,10 @@
-/* Robots que Bucean Solos v1.3 — service worker offline © 2026 Héctor Valencia */
-const VERSION = "v1.3";
+/* Robots que Bucean Solos v1.4 — service worker offline © 2026 Héctor Valencia */
+const VERSION = "v1.4";
 const CACHE = "robots-que-bucea-solos-" + VERSION;
 const SHELL = [
   ".", "index.html", "descarga.html", "privacidad.html", "terminos.html",
   "eliminacion-datos.html", "fuentes.html", "manifest.webmanifest",
-  "js/auth-config.js",
+  "js/auth-config.js", "js/server-config.js",
   "icons/icon-192.png", "icons/icon-512.png", "icons/maskable-512.png",
   "icons/apple-touch-icon.png",
   "img/hero-robot.jpg", "img/fondo-profundo.jpg", "img/tampico-golfo.jpg"
@@ -35,7 +35,7 @@ self.addEventListener("fetch", event => {
   const url = new URL(event.request.url);
   if (event.request.method !== "GET") return;
   /* Datos propios (data.json): red primero para frescura, caché sin internet. */
-  if (url.origin === location.origin && url.pathname.endsWith("/data.json")) {
+  if (url.origin === location.origin && (url.pathname.endsWith("/data.json")||url.pathname.endsWith("/historico.json")||url.pathname.endsWith("/huracanes.json"))) {
     event.respondWith(
       fetch(event.request)
         .then(res => {

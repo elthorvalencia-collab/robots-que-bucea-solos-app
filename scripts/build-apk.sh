@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Compila y firma el APK v1.3 sin Gradle: aapt2 + javac + d8 + zipalign + apksigner.
+# Compila y firma el APK v1.4 sin Gradle: aapt2 + javac + d8 + zipalign + apksigner.
 # © 2026 Héctor Valencia. La llave vive fuera del repo (keys/ local, jamás se sube);
 # nunca se imprime la contraseña. Uso:
 #   KEYSTORE=$PWD/keys/robots.keystore KEY_PASS_FILE=$PWD/keys/pass.txt scripts/build-apk.sh
@@ -23,7 +23,7 @@ mkdir -p "$WORK/assets" "$WORK/classes" "$WORK/dex" "$WORK/compiled"
 # exista se avisa y se salta, para poder compilar pruebas parciales.
 for item in index.html descarga.html privacidad.html terminos.html \
             eliminacion-datos.html fuentes.html manifest.webmanifest sw.js \
-            LICENSE AUTORIA.md README.md FUENTES.md js icons img data.json; do
+            LICENSE AUTORIA.md README.md FUENTES.md js icons img data.json historico.json huracanes.json; do
   if [ -e "$ROOT/$item" ]; then
     cp -r "$ROOT/$item" "$WORK/assets/"
   else

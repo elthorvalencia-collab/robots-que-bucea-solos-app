@@ -1,0 +1,61 @@
+# Servidor — Robots que Bucean Solos v1.4
+
+© 2026 Héctor Valencia. Estado hoy: **preparado, apagado honesto**. La app
+funciona local y todo gratis en prueba. Nada de esto crea cuentas solo ni
+toca los proyectos de ConsentiDogs o VIVE TAMAULIPAS RP: es un proyecto
+Supabase **separado**, como en tus otras apps.
+
+## Pasos exactos en el navegador (los hace Héctor, ~10 min)
+
+1. Entra a https://supabase.com y toca **Start your project / Sign in**
+   con tu correo (el tuyo, a tu nombre). Si pide verificar, hazlo en esa
+   página segura; nunca pases tu contraseña por chat.
+2. **New project**:
+   - Name: `robots-que-bucea-solos`
+   - Database password: genera una fuerte y guárdala tú (no va en la app
+     ni en el chat).
+   - Region: la más cercana (ej. East US / South America si aparece).
+   - Plan: **Free**.
+3. Espera a que el proyecto termine de crearse (1–2 min).
+4. Menú izquierdo **SQL Editor** → **New query** → pega TODO el contenido
+   de `servidor/schema.sql` → **Run**. Debe decir *Success*.
+5. Menú **Project Settings → API** (o **Data API**):
+   - Copia **Project URL** → pégala en `js/server-config.js` en
+     `supabaseUrl`.
+   - Copia la llave **anon / publishable** → pégala en `supabaseAnonKey`.
+   - ⚠️ La llave **service_role NUNCA** se pega en la app ni se comparte:
+     es secreta y solo vive en el panel de Supabase.
+6. Guarda, sube el cambio (o pídele a Muse que lo suba ya con los valores
+   públicos pegados) y recarga la app: ahí se enciende la sincronización.
+
+## Qué queda encendido / qué no
+
+| Función | Al pegar URL + anon key |
+|---|---|
+| Sincronizar perfil (puntos, favoritos, sellos, adoptados) | ✅ Encendido (tabla `perfiles_sync`) |
+| Ranking público (nombre de juego, avatar, puntos) | ✅ Encendido (vista `ranking`) |
+| Avisos con la app abierta | ✅ Como hoy (local) |
+| Push con la app **cerrada** | ❌ Requiere pasos extra abajo |
+| Cobros | ❌ Eso es Mercado Pago: ver `pagos/KIT-PAGOS.md` |
+| Google / Facebook | Google encendido; Facebook sigue en registro (aparte) |
+
+## Push con app cerrada (paso extra, cuando quieras)
+
+1. Generar llaves **VAPID** (par pública/privada). La pública va en la app;
+   la privada SOLO en Supabase (Edge Functions → Secrets).
+2. Crear una **Edge Function** `enviar-avisos` que lea `avisos_push`,
+   revise qué robots favoritos reportaron y envíe el push firmado VAPID.
+3. Programarla con **pg_cron** / Scheduled Functions (ej. cada hora).
+4. Probar con un teléfono real: suscribirse, cerrar la app, forzar envío.
+Honesto: sin estos 4 pasos, prometer «te aviso aunque cierres la app»
+sería mentira; por eso la tabla `avisos_push` solo queda preparada.
+
+## Costos
+
+- **Plan Free de Supabase**: $0. Incluye base de datos pequeña (500 MB),
+  miles de filas de sobra para perfiles/ranking y pausa automática si el
+  proyecto pasa ~1 semana sin uso (se reactiva desde el panel, gratis).
+- **Cuándo costaría**: si crece mucho (base >500 MB, mucho tráfico o
+  quieres que nunca se pause), el plan Pro ronda **$25 USD/mes**. Para
+  empezar y validar, el gratuito basta; no pagues antes de tener usuarios.
+- Revisa siempre el precio vigente en supabase.com/pricing antes de pagar.

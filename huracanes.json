@@ -1,0 +1,14 @@
+{
+ "version": 1,
+ "estado": "ok",
+ "generado": "2026-12-24T09:23:51Z",
+ "fuente": {
+  "nombre": "National Hurricane Center (NHC), NOAA, EE. UU.",
+  "url": "https://www.nhc.noaa.gov/CurrentStorms.json",
+  "sitio": "https://www.nhc.noaa.gov/"
+ },
+ "credito": "Datos públicos del National Hurricane Center (NHC), NOAA, EE. UU. (dominio público), tomados de su feed CurrentStorms.json: https://www.nhc.noaa.gov/CurrentStorms.json",
+ "avisoOficial": "Información oficial del Centro Nacional de Huracanes (NHC/NOAA). Esta copia es solo para la app y puede ir minutos u horas detrás del aviso más reciente: no sustituye los avisos oficiales del NHC ni las indicaciones de las autoridades locales. Ante una tormenta, sigue el enlace oficial de cada tormenta y a Protección Civil.",
+ "conteo": 0,
+ "tormentas": []
+}

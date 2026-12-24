@@ -1,4 +1,4 @@
-# Robots que Bucean Solos v1.3 MEGA
+# Robots que Bucean Solos v1.4 SIN LÍMITES
 
 PWA original de **Héctor Valencia** (© 2026) para seguir los robots flotantes
 públicos (Argo) que bucean en el Golfo de México y el mundo, miden el agua y
@@ -58,7 +58,7 @@ compactos, y estilo ERDDAP `{table:{columnNames,rows}}` o `{rows:[[...]]}`
 con orden `platform_number,cycle_number,time,latitude,longitude,pres,temp,psal`.
 Mundo estilo índice ERDDAP `[file,date,lat,lon,...]` también se acepta.
 
-## Funciones v1.3 MEGA
+## Funciones v1.4 SIN LÍMITES
 - Salto visual de cine: imágenes originales (robot en el Golfo, costa de Tampico,
   fondo profundo), buceo cinematográfico con capas y luz.
 - Cerebro que predice: próximos reportes estimados, deriva promedio y comparación
@@ -116,9 +116,20 @@ fuentes) más:
 - Fuera de esta zona (otros agentes): `data.json`, `scripts/`, `.github/`,
   `android/`, `keys/`.
 
-## Enlaces v1.3
+## Novedades v1.4 SIN LÍMITES
+- 🌍 Globo 3D propio en canvas (sin librerías/teselas), flota mundial tocable.
+- 🎙️ Voz que conversa: reconocimiento es-MX del navegador con respaldo de
+  botones y respuesta hablada; honesto si el celular no lo soporta.
+- 📈 Memoria de años: `historico.json` real de Argo (muestreo con caveats).
+- 🌀 Huracanes: `huracanes.json`, copia fechada del feed oficial NOAA/NHC
+  (dominio público); educativo, no sustituye avisos oficiales SMN/NHC.
+- 🌐 Servidor preparado (`js/server-config.js` vacío = apagado honesto,
+  `servidor/schema.sql` + pasos) y pagos en activación (`pagos/KIT-PAGOS.md`):
+  sin cobrar todavía, todo gratis en prueba. Kit de ventas en `kit-ventas.md`.
+
+## Enlaces v1.4
 - App web / iPhone: https://elthorvalencia-collab.github.io/robots-que-bucea-solos-app/
-- APK Android v1.3: https://github.com/elthorvalencia-collab/robots-que-bucea-solos-app/releases/download/v1.3/robots-que-bucea-solos.apk
+- APK Android v1.4: https://github.com/elthorvalencia-collab/robots-que-bucea-solos-app/releases/download/v1.4/robots-que-bucea-solos.apk
 
 ## Nota INDAUTOR / IMPI
 `AUTORIA.md` deja constancia de autoría y fecha; **no** es registro ante
