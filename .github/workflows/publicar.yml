@@ -1,0 +1,77 @@
+name: Publicar Robots que Bucean Solos v1.2
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+
+      # El sitio lleva la PWA y sus páginas legales/de fuentes.
+      # kit-para-compartir.md NO va al sitio: es material interno de difusión
+      # (mensajes para compartir), vive solo en el repo. Tampoco van android/,
+      # scripts/, play-store/ ni la llave: el APK ya viene firmado desde local
+      # como apk.b64 y aquí solo se restaura; este workflow no firma nada.
+      - name: Preparar sitio y restaurar imágenes/APK firmados
+        run: |
+          mkdir -p _site
+          test -f index.html
+          for item in index.html descarga.html privacidad.html terminos.html \
+                      eliminacion-datos.html fuentes.html \
+                      manifest.webmanifest sw.js LICENSE AUTORIA.md \
+                      README.md FUENTES.md js icons data.json; do
+            if [ -e "$item" ]; then
+              cp -r "$item" _site/
+            else
+              echo "::warning::Falta $item, no entra en el sitio"
+            fi
+          done
+          python3 scripts/decode-assets.py _site
+          test -f robots-que-bucea-solos.apk
+          sha256sum robots-que-bucea-solos.apk | tee apk-sha256.txt
+          ls -lh robots-que-bucea-solos.apk
+
+      - name: Activar GitHub Pages
+        uses: actions/configure-pages@v5
+        with:
+          enablement: true
+
+      - name: Subir sitio
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+      - name: Desplegar sitio
+        id: deployment
+        uses: actions/deploy-pages@v4
+
+      - name: Publicar APK Android v1.2
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v1.2
+          name: Robots que Bucean Solos v1.2
+          body: |
+            Descarga para Android de Robots que Bucean Solos v1.2.
+            App original © 2026 Héctor Valencia. Todos los derechos reservados.
+            Sigue la flota mundial de robots flotantes públicos que bucean en
+            el océano profundo, miden el agua y reportan por satélite.
+            SHA-256 del APK: ver archivo apk-sha256.txt adjunto.
+          files: |
+            robots-que-bucea-solos.apk
+            apk-sha256.txt
