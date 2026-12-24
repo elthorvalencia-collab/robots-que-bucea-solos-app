@@ -1,4 +1,4 @@
-# Robots que Bucean Solos v1.5 PROPIETARIO
+# Robots que Bucean Solos v1.6 PROPIETARIO
 
 PWA original de **Héctor Valencia** (© 2026) para seguir los robots flotantes
 públicos (Argo) que bucean en el Golfo de México y el mundo, miden el agua y
@@ -129,9 +129,13 @@ fuentes) más:
   servidor existente de Héctor; `servidor/schema.sql`) y pagos en activación (`pagos/KIT-PAGOS.md`):
   sin cobrar todavía, todo gratis en prueba. Kit de ventas en `kit-ventas.md`.
 
-## Enlaces v1.4
+## Novedades v1.6
+
+- Intro oficial Héctor Valencia v22.3 al abrir: un solo ovni, música «Brisa del Golfo», sin saludo, final suave, orientación automática vertical/horizontal, sonido al primer toque, botón Saltar y sin bloquear la app. © 2026 Héctor Valencia.
+
+## Enlaces v1.6
 - App web / iPhone: https://elthorvalencia-collab.github.io/robots-que-bucea-solos-app/
-- APK Android v1.5: https://github.com/elthorvalencia-collab/robots-que-bucea-solos-app/releases/download/v1.5/robots-que-bucea-solos.apk
+- APK Android v1.5: https://github.com/elthorvalencia-collab/robots-que-bucea-solos-app/releases/download/v1.6/robots-que-bucea-solos.apk
 
 ## Nota INDAUTOR / IMPI
 `AUTORIA.md` deja constancia de autoría y fecha; **no** es registro ante
