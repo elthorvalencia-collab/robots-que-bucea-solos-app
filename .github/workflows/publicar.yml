@@ -1,4 +1,4 @@
-name: Publicar Robots que Bucean Solos v1.3
+name: Publicar Robots que Bucean Solos v1.4
 
 on:
   push:
@@ -35,7 +35,7 @@ jobs:
           for item in index.html descarga.html privacidad.html terminos.html \
                       eliminacion-datos.html fuentes.html \
                       manifest.webmanifest sw.js LICENSE AUTORIA.md \
-                      README.md FUENTES.md js icons data.json; do
+                      README.md FUENTES.md js icons data.json historico.json huracanes.json; do
             if [ -e "$item" ]; then
               cp -r "$item" _site/
             else
@@ -61,13 +61,13 @@ jobs:
         id: deployment
         uses: actions/deploy-pages@v4
 
-      - name: Publicar APK Android v1.3
+      - name: Publicar APK Android v1.4
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v1.3
-          name: Robots que Bucean Solos v1.3
+          tag_name: v1.4
+          name: Robots que Bucean Solos v1.4
           body: |
-            Descarga para Android de Robots que Bucean Solos v1.3.
+            Descarga para Android de Robots que Bucean Solos v1.4.
             App original © 2026 Héctor Valencia. Todos los derechos reservados.
             Sigue la flota mundial de robots flotantes públicos que bucean en
             el océano profundo, miden el agua y reportan por satélite.
