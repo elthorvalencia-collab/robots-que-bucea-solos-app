@@ -3,7 +3,7 @@
 - **Obra:** «Robots que Bucean Solos», aplicación web/PWA (`index.html` y
   archivos propios de la carpeta: manifest, service worker, íconos, páginas).
 - **Autor y titular:** Héctor Valencia.
-- **Fecha de creación:** 2026-12-24 (v1.0). Versión actual: **v1.2**
+- **Fecha de creación:** 2026-12-24 (v1.0). Versión actual: **v1.3 MEGA** (2026-12-24)
   (2026-12-24: PWA instalable, perfiles locales con entrada
   invitado/PIN/WhatsApp/Google/Facebook en registro, avisos de favoritos,
   ciencia BGC/huracanes educativo, robot del día, modo escuela, tarjeta PNG,
@@ -58,3 +58,8 @@ INDAUTOR ni ante el IMPI; esos trámites se harán cuando Héctor Valencia lo
 decida. La consulta informativa en Marcanet 2.0 del IMPI (2026-12-23/24) no
 encontró «Robots que Bucean Solos» como denominación exacta, pero eso no es
 un dictamen legal de registrabilidad.
+
+## Imágenes v1.3
+Las imágenes `img/hero-robot.jpg`, `img/tampico-golfo.jpg` y
+`img/fondo-profundo.jpg` fueron creadas para esta app como obra original de
+Héctor Valencia; no son fotos copiadas de terceros.

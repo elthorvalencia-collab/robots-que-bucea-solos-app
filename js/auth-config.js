@@ -1,9 +1,9 @@
-/* Robots que Bucean Solos v1.2 — configuración pública de entrada © 2026 Héctor Valencia.
+/* Robots que Bucean Solos v1.3 — configuración pública de entrada © 2026 Héctor Valencia.
    Solo identificadores públicos (client_id / appId). NUNCA pongas secretos aquí.
-   Vacío = botón honesto «en registro», sin fingir acceso.
-   El registro de Google/Facebook a nombre de Héctor se hace aparte; al tener
-   los IDs públicos se rellenan aquí y los botones se encienden solos. */
+   Google: registrado en producción a nombre de Héctor Valencia
+   (proyecto robots-que-bucea-solos, origen elthorvalencia-collab.github.io).
+   Facebook: sigue en registro; vacío = botón honesto «en registro». */
 window.RBS_AUTH = {
-  googleClientId: "",
+  googleClientId: "385335652443-28pqt8cdjk27n49p7jgg3jqgd5694ilo.apps.googleusercontent.com",
   facebookAppId: ""
 };

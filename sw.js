@@ -1,12 +1,13 @@
-/* Robots que Bucean Solos v1.2 — service worker offline © 2026 Héctor Valencia */
-const VERSION = "v1.2";
+/* Robots que Bucean Solos v1.3 — service worker offline © 2026 Héctor Valencia */
+const VERSION = "v1.3";
 const CACHE = "robots-que-bucea-solos-" + VERSION;
 const SHELL = [
   ".", "index.html", "descarga.html", "privacidad.html", "terminos.html",
   "eliminacion-datos.html", "fuentes.html", "manifest.webmanifest",
   "js/auth-config.js",
   "icons/icon-192.png", "icons/icon-512.png", "icons/maskable-512.png",
-  "icons/apple-touch-icon.png"
+  "icons/apple-touch-icon.png",
+  "img/hero-robot.jpg", "img/fondo-profundo.jpg", "img/tampico-golfo.jpg"
 ];
 
 self.addEventListener("install", event => {

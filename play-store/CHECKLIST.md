@@ -4,7 +4,7 @@ Sin publicar y sin pagar hasta que Héctor lo apruebe.
 
 - [ ] Cuenta Google Play Console a nombre de Héctor: **25 USD pago único**
       (costo de la cuenta de desarrollador; verificar monto vigente al pagar).
-- [ ] Publicar primero la app web v1.2 y verificar enlaces de descarga/APK.
+- [ ] Publicar primero la app web v1.3 y verificar enlaces de descarga/APK.
 - [ ] APK/AAB firmado con la llave de Héctor (otro agente: `android/`, `keys/`),
       versionCode mayor que la versión anterior, misma firma para actualizar.
 - [ ] Ficha: nombre, descripción corta/larga (`FICHA.md`), categoría Educación.

@@ -1,4 +1,4 @@
-# Robots que Bucean Solos v1.2
+# Robots que Bucean Solos v1.3 MEGA
 
 PWA original de **Héctor Valencia** (© 2026) para seguir los robots flotantes
 públicos (Argo) que bucean en el Golfo de México y el mundo, miden el agua y
@@ -58,6 +58,21 @@ compactos, y estilo ERDDAP `{table:{columnNames,rows}}` o `{rows:[[...]]}`
 con orden `platform_number,cycle_number,time,latitude,longitude,pres,temp,psal`.
 Mundo estilo índice ERDDAP `[file,date,lat,lon,...]` también se acepta.
 
+## Funciones v1.3 MEGA
+- Salto visual de cine: imágenes originales (robot en el Golfo, costa de Tampico,
+  fondo profundo), buceo cinematográfico con capas y luz.
+- Cerebro que predice: próximos reportes estimados, deriva promedio y comparación
+  de calor del Golfo en 45 días, todo marcado estimación y sin inventar años.
+- Adopta tu robot: apodo por perfil, diario-relato con reportes reales y avisos.
+- Juego completo: niveles Grumete→Capitán del Golfo→Leyenda, misiones con
+  puntos/sonido/vibración, reto semanal, ranking familiar local y álbum de sellos.
+- Escuelas y negocios: panel maestro, código y QR de salón generado en la app,
+  tarea imprimible y vitrina de patrocinador ejemplo por confirmar.
+- Cuentas que te siguen: Google en producción a nombre de Héctor, Facebook en
+  registro honesto, respaldo exportar/importar entre celulares sin PIN ni número.
+- Precios sin subir: Gratis / Vecino $29 / Familia $49 / Negocio-Escuela $149,
+  todo gratis en prueba.
+
 ## Funciones v1.2
 Todo lo de v1.1 (inicio, mapa Golfo/mundo propio, lista/buscador/filtros,
 cerebro, rankings, comparador, ficha con modo buceo/gráficas/voz/compartir,
@@ -101,9 +116,9 @@ fuentes) más:
 - Fuera de esta zona (otros agentes): `data.json`, `scripts/`, `.github/`,
   `android/`, `keys/`.
 
-## Enlaces previstos v1.2 (se verifican al publicar)
+## Enlaces v1.3
 - App web / iPhone: https://elthorvalencia-collab.github.io/robots-que-bucea-solos-app/
-- APK Android v1.2: https://github.com/elthorvalencia-collab/robots-que-bucea-solos-app/releases/download/v1.2/robots-que-bucea-solos.apk
+- APK Android v1.3: https://github.com/elthorvalencia-collab/robots-que-bucea-solos-app/releases/download/v1.3/robots-que-bucea-solos.apk
 
 ## Nota INDAUTOR / IMPI
 `AUTORIA.md` deja constancia de autoría y fecha; **no** es registro ante

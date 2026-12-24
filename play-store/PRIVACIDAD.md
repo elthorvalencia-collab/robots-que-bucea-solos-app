@@ -1,4 +1,4 @@
-# Privacidad — Robots que Bucean Solos v1.2
+# Privacidad — Robots que Bucean Solos v1.3
 
 © 2026 Héctor Valencia.
 

@@ -245,3 +245,14 @@ python3 scripts/actualizar-datos.py --fixture-dir CARPETA --salida /tmp/data.jso
 
 Salida esperada: `ACTUALIZADO …`, `SIN_CAMBIOS …` o `CONSERVADO …`
 (siempre código 0; el aviso va a stderr y al registro de Actions).
+
+## 7. Imágenes y QR v1.3
+
+- `img/hero-robot.jpg`, `img/tampico-golfo.jpg` y `img/fondo-profundo.jpg`:
+  imágenes creadas para esta app como obra original de Héctor Valencia.
+  No son fotos copiadas de terceros ni traen marcas.
+- El QR del salón se genera en el propio celular con un codificador QR
+  escrito para esta app (modo byte, corrección M): ningún servicio externo
+  recibe el enlace del salón.
+- El diario de cada robot es un relato construido solo con sus reportes
+  reales Argo; edad, próximo reporte y deriva son estimaciones marcadas.
