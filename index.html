@@ -241,7 +241,7 @@ nav.bottom button{font-size:11.5px}
     <div>
       <h1>Robots que <span class="solos">Bucean Solos</span></h1>
       <p class="tagline">La flota mundial de robots que bajan al océano profundo, miden el agua y reportan por satélite.</p>
-      <p class="copyright">© 2026 Héctor Valencia · v1.7 PROPIETARIO</p>
+      <p class="copyright">© 2026 Héctor Valencia · v1.8 REGALOS</p>
     </div>
     <button class="btn secondary" id="profileChip" aria-label="Mi perfil">🤖 Invitado</button>
   </div>
@@ -690,7 +690,7 @@ function bindPreguntas(scope){
    Todo local en este celular. Sin servidor de la app, sin secretos:
    js/auth-config.js solo trae IDs públicos (vacíos = «en registro»). */
 const APP_WEB_URL="https://elthorvalencia-collab.github.io/robots-que-bucea-solos-app/";
-const APP_APK_URL="https://github.com/elthorvalencia-collab/robots-que-bucea-solos-app/releases/download/v1.7/robots-que-bucea-solos.apk";
+const APP_APK_URL="https://github.com/elthorvalencia-collab/robots-que-bucea-solos-app/releases/download/v1.8/robots-que-bucea-solos.apk";
 const AUTH=(typeof window!=="undefined"&&window.RBS_AUTH)||{googleClientId:"",facebookAppId:""};
 const AVATARS=["🤖","🌊","🐢","🦀","🐙","⭐","🧭","🎒"];
 const LS_PROFILES="rbs_v12_profiles",LS_SESSION="rbs_v12_session";
@@ -699,7 +699,7 @@ function loadJSONKey(k,def){ try{ const v=localStorage.getItem(k); return v?JSON
 function saveJSONKey(k,v){ try{ localStorage.setItem(k,JSON.stringify(v)); }catch(e){} }
 function blankProfileData(){ return {favorites:[],stamps:{},points:0,streak:0,lastChallengeDate:null,
   challengeLog:{},lastRobot:null,avisos:{enabled:false,seen:{},notified:{}},settings:{},
-  adopted:{},missionsDone:{},weeklyLog:{},teacher:{},backupAt:null}; }
+  adopted:{},missionsDone:{},weeklyLog:{},teacher:{},backupAt:null,planRegalo:null}; }
 function loadProfileData(id){ const d=Object.assign(blankProfileData(),loadJSONKey(profileDataKey(id),{}));
   d.avisos=Object.assign({enabled:false,seen:{},notified:{}},d.avisos);
   if(!Array.isArray(d.favorites)) d.favorites=[];
@@ -714,6 +714,12 @@ function loadProfileData(id){ const d=Object.assign(blankProfileData(),loadJSONK
   if(!d.challengeLog||typeof d.challengeLog!=="object") d.challengeLog={};
   if(typeof d.points!=="number"||!isFinite(d.points)) d.points=0;
   if(typeof d.streak!=="number"||!isFinite(d.streak)) d.streak=0;
+  if(d.planRegalo&&typeof d.planRegalo==="object"&&["vecino","familia","negocio"].includes(d.planRegalo.plan))
+    d.planRegalo={plan:d.planRegalo.plan,
+      dias:(typeof d.planRegalo.dias==="number"&&isFinite(d.planRegalo.dias))?d.planRegalo.dias:null,
+      vence:(typeof d.planRegalo.vence==="string"&&fechaValida(d.planRegalo.vence))?d.planRegalo.vence:null,
+      canjeadoAt:(typeof d.planRegalo.canjeadoAt==="string")?d.planRegalo.canjeadoAt:null};
+  else d.planRegalo=null;
   return d; }
 function getProfiles(){ const p=loadJSONKey(LS_PROFILES,[]);
   return Array.isArray(p)?p.filter(x=>x&&typeof x==="object"&&typeof x.id==="string"&&x.id)
@@ -1418,7 +1424,7 @@ function installHTML(){
   if(standalone) return '<div class="card"><h2>📲 App instalada</h2><p>Ya la traes instalada en este celular. ¡A bucear! 🤖</p></div>';
   return '<div class="card"><h2>📲 Instálala en tu celular</h2>'+
     (deferredInstall?'<button class="btn block" id="btnInstall">Instalar Robots que Bucean Solos</button>':"")+
-    '<p class="small"><b>Android:</b> descarga el APK v1.7 o instala la web desde el menú del navegador («Instalar app»).<br>'+
+    '<p class="small"><b>Android:</b> descarga el APK v1.8 o instala la web desde el menú del navegador («Instalar app»).<br>'+
     '<b>iPhone:</b> abre la app web en Safari, toca Compartir y luego «Agregar a pantalla de inicio».</p>'+
     '<div class="btnrow"><a class="btn secondary" href="descarga.html">⬇️ Página de descarga</a>'+
     '<a class="btn secondary" href="'+APP_WEB_URL+'" target="_blank" rel="noopener">🌐 App web</a></div>'+
@@ -1491,7 +1497,7 @@ function nombreRobot(r){ const ap=apodoDe(r.pn);
 /* ---------- Visual de cine ---------- */
 function heroHTML(){
   return '<div class="card hero-img"><img src="img/hero-robot.jpg" alt="Robot flotante buceando en el Golfo, imagen original de la app" loading="eager">'+
-  '<div class="hero-shade"><span class="badge">✨ v1.7 PROPIETARIO</span>'+
+  '<div class="hero-shade"><span class="badge">✨ v1.8 REGALOS</span>'+
   '<h2>El Golfo tiene robots trabajando solos, día y noche 🌊</h2>'+
   '<p>Bajan al océano profundo, miden el agua y suben a reportar por satélite. '+
   'Síguelos desde Tampico, adopta el tuyo y aprende jugando.</p>'+
@@ -3456,7 +3462,7 @@ async function rankingGlobal14(){
 }
 function servidorHTML14(){
   const on=servidorEncendido();
-  return '<div class="card"><span class="badge '+(on?"green":"")+'">🌐 SERVIDOR Y AVISOS · v1.7</span>'+
+  return '<div class="card"><span class="badge '+(on?"green":"")+'">🌐 SERVIDOR Y AVISOS · v1.8</span>'+
     '<h2>'+(on?"Tu perfil se sincroniza":"Servidor listo para encender")+'</h2>'+
     (on?'<p>✅ Servidor encendido: tu perfil, favoritos, sellos y puntos se pueden sincronizar y el ranking es entre celulares.</p>'+
         '<button class="btn block" id="btnSync14">🔄 Sincronizar ahora</button><div id="rankGlobal14"></div>'
@@ -3616,7 +3622,7 @@ pagosHTML14=function(){
            :'<button class="btn secondary block" data-pago14="'+clave+'">Pagos en activación</button>')+
       '<span class="small">Gratis en prueba ahorita.</span></div>';
   };
-  return '<div class="card"><span class="badge">💙 PAGOS A TU NOMBRE · v1.7</span>'+
+  return '<div class="card"><span class="badge">💙 PAGOS A TU NOMBRE · v1.8</span>'+
     '<h2>Planes accesibles, sin cobrar todavía</h2>'+
     '<p>Todo sigue <b>gratis en prueba</b>. Los pagos se activan cuando Héctor complete su cuenta segura de cobro; '+
     'ningún dato bancario se pide dentro de la app ni por chat.</p>'+
@@ -3674,7 +3680,7 @@ function duenoSalir15(){
 }
 function duenoHTML15(){
   if(duenoActivo15) return panelDuenoHTML15();
-  return '<div class="card"><span class="badge">👑 PROPIETARIO · v1.7</span>'+
+  return '<div class="card"><span class="badge">👑 PROPIETARIO · v1.8</span>'+
     '<h2>Cuenta del dueño</h2>'+
     '<p>Esta entrada es solo para <b>Héctor Valencia</b>, propietario y administrador de la app. '+
     'Los usuarios entran como invitado, con PIN, WhatsApp o Google, arriba.</p>'+
@@ -3868,6 +3874,224 @@ renderPerfil=function(){ _renderPerfil14();
 };
 cargarConfig15();
 
+
+
+/* ================= v1.8 REGALOS: códigos de regalo de Héctor =================
+   👑 Solo el propietario genera códigos (con su PIN, validado en el
+   servidor robots_codigos_regalo, sin acceso público directo). La
+   familia canjea en Perfil y el plan queda gratis por la duración;
+   el servidor cuenta los usos de forma atómica (no se reusa de más).
+   Todo sigue gratis en prueba; ningún dato bancario aquí.
+   © 2026 Héctor Valencia. */
+const PLAN_NOMBRES18={vecino:"Vecino",familia:"Familia",negocio:"Negocio-Escuela"};
+function planNombre18(plan){ return PLAN_NOMBRES18[plan]||"Vecino"; }
+function duracionTexto18(dias){
+  if(dias===null||dias===undefined) return "sin vencimiento";
+  const d=Number(dias);
+  if(d===30) return "30 días";
+  if(d===180) return "6 meses";
+  if(d===365) return "1 año";
+  return fmt0(d)+" días";
+}
+function venceTexto18(vence){
+  if(!vence) return "sin vencimiento";
+  try{ return new Date(vence).toLocaleDateString("es-MX",
+    {day:"numeric",month:"long",year:"numeric",timeZone:"America/Chihuahua"}); }
+  catch(e){ return String(vence).slice(0,10); }
+}
+function planRegaloActivo18(){
+  const d=state.profileData, pr=d&&d.planRegalo;
+  if(!pr||!PLAN_NOMBRES18[pr.plan]) return null;
+  if(pr.vence&&new Date(pr.vence).getTime()<=Date.now()) return null;
+  return pr;
+}
+/* Un solo intento: canjear/generar NO se reintenta solo, para no gastar
+   dos usos ni crear dos códigos si la respuesta se pierde. */
+async function rpc18(nombre,cuerpo){
+  if(!servidorEncendido()) throw new Error("servidor apagado");
+  const base=String(SRV.supabaseUrl).replace(/\/+$/,"");
+  const ctrl=new AbortController(); const id=setTimeout(()=>ctrl.abort(),15000);
+  try{
+    const r=await fetch(base+"/rest/v1/rpc/"+nombre,{method:"POST",
+      headers:{"apikey":SRV.supabaseAnonKey,"Authorization":"Bearer "+SRV.supabaseAnonKey,
+        "Content-Type":"application/json"},
+      body:JSON.stringify(cuerpo||{}),signal:ctrl.signal});
+    if(!r.ok) throw new Error("servidor "+r.status);
+    const t=await r.text();
+    return t?JSON.parse(t):null;
+  }finally{ clearTimeout(id); }
+}
+async function copiarTexto18(texto,exito){
+  try{ await navigator.clipboard.writeText(texto); toast(exito); return true; }
+  catch(e){
+    try{
+      const ta=document.createElement("textarea"); ta.value=texto;
+      ta.style.position="fixed"; ta.style.opacity="0";
+      document.body.appendChild(ta); ta.select();
+      const ok=document.execCommand&&document.execCommand("copy"); ta.remove();
+      toast(ok?exito:"⚠️ No pude copiar: mantén presionado el código para copiarlo.");
+      return !!ok;
+    }catch(err){ toast("⚠️ No pude copiar: mantén presionado el código para copiarlo."); return false; }
+  }
+}
+function mensajeRegalo18(codigo,plan,dias){
+  return "🎁 ¡Te regalo un pase de Robots que Bucean Solos!\n"+
+    "Plan "+planNombre18(plan)+" gratis por "+duracionTexto18(dias)+".\n"+
+    "Tu código: "+codigo+"\n"+
+    "Ábrela aquí: "+APP_WEB_URL+"\n"+
+    "Entra a Mi perfil → «🎁 Tengo un código de regalo», escribe el código y listo. — Héctor Valencia";
+}
+/* ---------- Usuario: canjear ---------- */
+function regaloHTML18(){
+  const pr=planRegaloActivo18();
+  const activo=pr?'<div class="banner ok">🎁 <b>Plan '+esc(planNombre18(pr.plan))+
+      ' activo gratis</b> por tu código de regalo · vence: <b>'+esc(venceTexto18(pr.vence))+
+      '</b>. ¡Gracias por seguir a los robots, socio!</div>'
+    :'<p class="small">¿Héctor te mandó un código de regalo por WhatsApp? Escríbelo aquí y tu plan queda <b>gratis</b> por la duración del pase. Todo sigue gratis en prueba para todos; el código guarda tu plan regalado.</p>';
+  return '<div class="card"><span class="badge green">🎁 CÓDIGO DE REGALO · v1.8</span>'+
+    '<h2>🎁 Tengo un código de regalo</h2>'+activo+
+    '<form id="formRegalo18"><label class="field">Tu código de regalo'+
+    '<input id="codigoRegalo18" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="24" required placeholder="HV-XXXX-XXXX"></label>'+
+    '<button class="btn green block" type="submit">🎁 Canjear mi código</button></form>'+
+    '<div id="regaloBox18"></div>'+
+    '<p class="small">El código se valida en el servidor de Héctor: cada código solo se puede usar las veces que él autorizó.</p></div>';
+}
+function bindRegalo18(scope){
+  const f=scope.querySelector("#formRegalo18"); if(!f) return;
+  f.onsubmit=async e=>{ e.preventDefault(); vibra();
+    const input=scope.querySelector("#codigoRegalo18");
+    const box=scope.querySelector("#regaloBox18");
+    const codigo=input.value.trim().toUpperCase();
+    if(codigo.length<6){ box.innerHTML='<p class="small">⚠️ Escribe el código completo, como te lo mandaron (ej. HV-XXXX-XXXX).</p>'; return; }
+    const btn=f.querySelector("button[type=submit]");
+    btn.disabled=true; btn.textContent="🎁 Revisando tu código…";
+    try{
+      const rows=await rpc18("robots_canjear_codigo",{p_codigo:codigo});
+      const row=Array.isArray(rows)?rows[0]:null;
+      if(!row||!PLAN_NOMBRES18[row.plan]){
+        box.innerHTML='<p class="small">⚠️ Ese código no se pudo canjear: puede estar mal escrito, ya usado, apagado o vencido. Revísalo letra por letra y, si sigue igual, pídele a Héctor que te mande uno nuevo.</p>';
+        toast("⚠️ Código no válido, ya usado o apagado.");
+        btn.disabled=false; btn.textContent="🎁 Canjear mi código"; return;
+      }
+      state.profileData.planRegalo={plan:row.plan,
+        dias:(row.dias===null||row.dias===undefined)?null:Number(row.dias),
+        vence:row.vence||null,canjeadoAt:new Date().toISOString()};
+      persistProfileData();
+      toast("🎁 ¡Listo! Plan "+planNombre18(row.plan)+" gratis activado.");
+      renderPerfil();
+    }catch(err){
+      box.innerHTML='<p class="small">⚠️ Sin internet: tu código NO se canjeó ni se gastó. Revisa tu conexión e inténtalo otra vez.</p>';
+      toast("⚠️ Sin internet: el código no se canjeó.");
+      btn.disabled=false; btn.textContent="🎁 Canjear mi código";
+    } };
+}
+/* ---------- Dueño: generar, listar, apagar ---------- */
+function regaloDuenoHTML18(){
+  return '<h3>🎁 Códigos de regalo para tu familia</h3>'+
+    '<p class="small">Genera un pase gratis y mándalo por WhatsApp: quien lo canjee no paga por la duración que elijas. El servidor cuenta los usos; tú puedes apagar cualquier código.</p>'+
+    '<form id="formGenerar18">'+
+    '<label class="field">Plan del pase<select id="regaloPlan18">'+
+    '<option value="vecino">Vecino</option><option value="familia" selected>Familia</option>'+
+    '<option value="negocio">Negocio-Escuela</option></select></label>'+
+    '<label class="field">Duración<select id="regaloDuracion18">'+
+    '<option value="30">30 días</option><option value="180">6 meses</option>'+
+    '<option value="365" selected>1 año</option><option value="">Sin vencimiento</option></select></label>'+
+    '<label class="field">¿Cuántas personas lo pueden usar?<input id="regaloUsos18" type="number" min="1" max="100" step="1" value="1"></label>'+
+    '<label class="field">Nota: ¿para quién es?<input id="regaloNota18" maxlength="80" placeholder="Ej. Para mi mamá"></label>'+
+    '<button class="btn green block" type="submit">🎁 Generar código de regalo</button></form>'+
+    '<div id="regaloNuevo18"></div>'+
+    '<h3>🎁 Mis códigos generados</h3><div id="regaloLista18"><p class="small">Cargando tus códigos…</p></div>';
+}
+async function pintarCodigos18(scope){
+  const box=scope.querySelector("#regaloLista18"); if(!box) return;
+  try{
+    const rows=await rpc18("robots_listar_codigos",{p_pin:duenoPin15});
+    const lista=Array.isArray(rows)?rows:[];
+    if(!lista.length){
+      box.innerHTML='<p class="small">Todavía no generas códigos. Genera el primero arriba y mándalo a tu familia. 🎁</p>';
+      return;
+    }
+    box.innerHTML=lista.map(c=>{
+      const agotado=Number(c.usos)>=Number(c.usos_max);
+      const estado=!c.activo?"⛔ apagado":(agotado?"✔️ ya usado":"✅ activo");
+      return '<div class="kv"><span><b>'+esc(c.codigo)+'</b><br><span class="small">'+
+        esc(planNombre18(c.plan))+' · '+esc(duracionTexto18(c.dias))+
+        (c.nota?' · '+esc(c.nota):"")+'</span></span>'+
+        '<span>'+estado+'<br><span class="small">usos '+fmt0(c.usos||0)+'/'+fmt0(c.usos_max||1)+'</span>'+
+        (c.activo&&!agotado?'<br><button class="btn secondary" data-apagar18="'+esc(c.codigo)+'" style="min-height:46px;margin-top:6px">Apagar</button>':"")+
+        '</span></div>';
+    }).join("");
+    box.querySelectorAll("[data-apagar18]").forEach(b=>b.addEventListener("click",async()=>{
+      vibra(); b.disabled=true; b.textContent="Apagando…";
+      try{
+        const ok=await rpc18("robots_apagar_codigo",{p_pin:duenoPin15,p_codigo:b.dataset.apagar18});
+        toast(ok===true?"⛔ Código apagado: ya no se puede canjear.":"⚠️ No se apagó: revisa tu sesión de dueño.");
+      }catch(err){ toast("⚠️ Sin internet: el código NO se apagó."); }
+      pintarCodigos18(scope);
+    }));
+  }catch(err){
+    box.innerHTML='<p class="small">⚠️ Sin conexión: no pude leer tus códigos ahorita.</p>';
+  }
+}
+function bindRegaloDueno18(scope){
+  if(!duenoActivo15) return;
+  pintarCodigos18(scope);
+  const f=scope.querySelector("#formGenerar18"); if(!f) return;
+  f.onsubmit=async e=>{ e.preventDefault(); vibra();
+    const plan=scope.querySelector("#regaloPlan18").value;
+    const dur=scope.querySelector("#regaloDuracion18").value;
+    const dias=dur===""?null:Number(dur);
+    let usos=Number(scope.querySelector("#regaloUsos18").value);
+    if(!isFinite(usos)||usos<1) usos=1; if(usos>100) usos=100; usos=Math.round(usos);
+    const nota=scope.querySelector("#regaloNota18").value.trim().slice(0,80);
+    const box=scope.querySelector("#regaloNuevo18");
+    const btn=f.querySelector("button[type=submit]");
+    btn.disabled=true; btn.textContent="🎁 Generando…";
+    try{
+      const codigo=await rpc18("robots_generar_codigo",
+        {p_pin:duenoPin15,p_plan:plan,p_dias:dias,p_usos:usos,p_nota:nota||null});
+      if(!codigo||typeof codigo!=="string"){
+        box.innerHTML='<p class="small">⚠️ No se generó: tu PIN ya no coincide. Cierra sesión y entra otra vez como dueño.</p>';
+        btn.disabled=false; btn.textContent="🎁 Generar código de regalo"; return;
+      }
+      const msg=mensajeRegalo18(codigo,plan,dias);
+      box.innerHTML='<div class="banner ok"><p class="small">🎁 Tu código de regalo · Plan '+
+        esc(planNombre18(plan))+' · '+esc(duracionTexto18(dias))+' · '+fmt0(usos)+
+        (usos===1?" uso":" usos")+(nota?' · '+esc(nota):"")+'</p>'+
+        '<p style="font-size:30px;font-weight:900;letter-spacing:2px;text-align:center;margin:10px 0;word-break:break-all">'+esc(codigo)+'</p>'+
+        '<button class="btn block" id="btnCopiar18" type="button">📋 Copiar código</button>'+
+        '<a class="btn green block" style="display:block;text-align:center;text-decoration:none;margin-top:10px" target="_blank" rel="noopener" href="https://wa.me/?text='+encodeURIComponent(msg)+'">💬 Mandar por WhatsApp</a>'+
+        '<button class="btn secondary block" id="btnCompartir18" type="button" style="margin-top:10px">↗️ Compartir mensaje listo</button></div>';
+      box.querySelector("#btnCopiar18").addEventListener("click",()=>{ vibra();
+        copiarTexto18(codigo,"📋 Código copiado: "+codigo); });
+      box.querySelector("#btnCompartir18").addEventListener("click",async()=>{ vibra();
+        if(navigator.share){ try{ await navigator.share({title:"Robots que Bucean Solos",text:msg}); return; }catch(err){} }
+        copiarTexto18(msg,"📋 Mensaje copiado: pégalo donde quieras mandarlo."); });
+      toast("🎁 Código generado: "+codigo);
+      pintarCodigos18(scope);
+    }catch(err){
+      box.innerHTML='<p class="small">⚠️ Sin internet: NO se generó ningún código. Revisa tu conexión e inténtalo otra vez.</p>';
+    }
+    btn.disabled=false; btn.textContent="🎁 Generar código de regalo";
+  };
+}
+const _panelDueno15=panelDuenoHTML15;
+panelDuenoHTML15=function(){
+  return _panelDueno15().replace("<h3>🔐 Cambiar mi PIN de propietario</h3>",
+    regaloDuenoHTML18()+"<h3>🔐 Cambiar mi PIN de propietario</h3>");
+};
+const _bindDueno15=bindDueno15;
+bindDueno15=function(scope){ _bindDueno15(scope); bindRegaloDueno18(scope); };
+const _planesHTML18=planesHTML;
+planesHTML=function(){
+  const h=_planesHTML18();
+  const nota='<p class="small">🎁 ¿Te regalaron un código? Canjéalo abajo en «🎁 Tengo un código de regalo» y tu plan queda gratis por la duración del pase.</p>';
+  const i=h.lastIndexOf("</div>");
+  return i>0?h.slice(0,i)+nota+h.slice(i):h+nota;
+};
+const _renderPerfil15=renderPerfil;
+renderPerfil=function(){ _renderPerfil15();
+  append14("screen-perfil",regaloHTML18(),bindRegalo18); };
 
 function init(){
   initProfiles();

@@ -1,4 +1,4 @@
-# Robots que Bucean Solos v1.7 PROPIETARIO
+# Robots que Bucean Solos v1.8 REGALOS
 
 PWA original de **Héctor Valencia** (© 2026) para seguir los robots flotantes
 públicos (Argo) que bucean en el Golfo de México y el mundo, miden el agua y
@@ -136,9 +136,12 @@ fuentes) más:
 ## Novedades v1.7
 - Intro oficial Héctor Valencia v22.4: fluida en celular modesto (calidad adaptativa), audio limpio con entrada suave y vertical completa sin zoom exagerado; misma escena, un solo ovni y «Brisa del Golfo». Arregla trabas, audio raro y zoom vertical de la v22.3.
 
-## Enlaces v1.7
+## Novedades v1.8 REGALOS
+- 🎁 Códigos de regalo para la familia (orden de Héctor 2026-12-29): en el panel 👑 de dueño genera pases gratis eligiendo plan (Vecino/Familia/Negocio-Escuela), duración (30 días/6 meses/1 año/sin vencimiento), usos y nota; código `HV-XXXX-XXXX` grande con copiar, WhatsApp y compartir mensaje listo; lista de códigos y apagarlos. La familia canjea en Mi perfil → «🎁 Tengo un código de regalo»; el plan queda gratis guardado con su vencimiento. Validación en servidor (`robots_codigos_regalo`, canje atómico, sin reuso de más); código inválido/usado/apagado y sin internet avisan derecho. Todo sigue gratis en prueba.
+
+## Enlaces v1.8
 - App web / iPhone: https://elthorvalencia-collab.github.io/robots-que-bucea-solos-app/
-- APK Android v1.7: https://github.com/elthorvalencia-collab/robots-que-bucea-solos-app/releases/download/v1.7/robots-que-bucea-solos.apk
+- APK Android v1.8: https://github.com/elthorvalencia-collab/robots-que-bucea-solos-app/releases/download/v1.8/robots-que-bucea-solos.apk
 
 ## Nota INDAUTOR / IMPI
 `AUTORIA.md` deja constancia de autoría y fecha; **no** es registro ante

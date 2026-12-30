@@ -162,3 +162,71 @@ grant execute on function public.robots_reclamar_dueno(text) to anon;
 grant execute on function public.robots_verificar_dueno(text) to anon;
 grant execute on function public.robots_guardar_config(text,text,jsonb) to anon;
 grant execute on function public.robots_cambiar_pin_dueno(text,text) to anon;
+
+-- ================= v1.8 REGALOS: códigos de regalo =================
+-- 🎁 Orden de Héctor Valencia (2026-12-29): pases gratis para su familia.
+-- Solo el dueño genera/lista/apaga (PIN verificado en servidor); el canje
+-- es atómico (for update) para que un código no se reuse más de sus usos.
+-- Sin acceso anon/authenticated directo a la tabla. Ya ejecutado y
+-- verificado en el servidor compartido el 2026-12-29.
+create table if not exists public.robots_codigos_regalo (
+  codigo text primary key check (char_length(codigo) between 6 and 24),
+  plan text not null check (plan in ('vecino','familia','negocio')),
+  dias integer check (dias is null or dias between 1 and 3650),
+  usos_max integer not null default 1 check (usos_max between 1 and 100),
+  usos integer not null default 0 check (usos >= 0),
+  nota text check (nota is null or char_length(nota) <= 80),
+  activo boolean not null default true,
+  creado timestamptz not null default now()
+);
+alter table public.robots_codigos_regalo enable row level security;
+revoke all on public.robots_codigos_regalo from anon, authenticated;
+create or replace function public.robots_generar_codigo(p_pin text, p_plan text, p_dias integer, p_usos integer, p_nota text)
+returns text language plpgsql security definer set search_path = public, extensions as $$
+declare v_codigo text;
+begin
+  if not public.robots_verificar_dueno(p_pin) then return null; end if;
+  if p_plan not in ('vecino','familia','negocio') then return null; end if;
+  loop
+    v_codigo := 'HV-' || upper(substr(md5(random()::text || clock_timestamp()::text),1,4)) || '-' || upper(substr(md5(random()::text || clock_timestamp()::text),1,4));
+    exit when not exists (select 1 from public.robots_codigos_regalo where codigo = v_codigo);
+  end loop;
+  insert into public.robots_codigos_regalo (codigo, plan, dias, usos_max, nota)
+  values (v_codigo, p_plan, p_dias, greatest(1, least(coalesce(p_usos,1),100)), left(p_nota,80));
+  return v_codigo;
+end;
+$$;
+create or replace function public.robots_listar_codigos(p_pin text)
+returns table(codigo text, plan text, dias integer, usos_max integer, usos integer, nota text, activo boolean, creado timestamptz)
+language sql security definer set search_path = public, extensions as $$
+  select c.codigo, c.plan, c.dias, c.usos_max, c.usos, c.nota, c.activo, c.creado
+  from public.robots_codigos_regalo c
+  where public.robots_verificar_dueno(p_pin)
+  order by c.creado desc limit 100;
+$$;
+create or replace function public.robots_apagar_codigo(p_pin text, p_codigo text)
+returns boolean language plpgsql security definer set search_path = public, extensions as $$
+begin
+  if not public.robots_verificar_dueno(p_pin) then return false; end if;
+  update public.robots_codigos_regalo set activo = false where codigo = upper(trim(p_codigo));
+  return found;
+end;
+$$;
+create or replace function public.robots_canjear_codigo(p_codigo text)
+returns table(plan text, dias integer, vence timestamptz)
+language plpgsql security definer set search_path = public, extensions as $$
+declare r record;
+begin
+  select * into r from public.robots_codigos_regalo
+   where codigo = upper(trim(p_codigo)) and activo and usos < usos_max
+   for update;
+  if not found then return; end if;
+  update public.robots_codigos_regalo set usos = usos + 1 where codigo = r.codigo;
+  return query select r.plan, r.dias,
+    case when r.dias is null then null else now() + make_interval(days => r.dias) end;
+end;
+$$;
+grant execute on function public.robots_generar_codigo(text,text,integer,integer,text) to anon;
+grant execute on function public.robots_listar_codigos(text) to anon;
+grant execute on function public.robots_apagar_codigo(text,text) to anon;
+grant execute on function public.robots_canjear_codigo(text) to anon;

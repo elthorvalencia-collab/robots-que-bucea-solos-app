@@ -1,4 +1,4 @@
-# Servidor — Robots que Bucean Solos v1.5
+# Servidor — Robots que Bucean Solos v1.8
 
 © 2026 Héctor Valencia. Estado hoy: **encendido compartido** (2026-12-24,
 aprobado por Héctor): tablas `robots_*` con reglas separadas dentro de su
@@ -74,3 +74,21 @@ sería mentira; por eso la tabla `robots_avisos_push` solo queda preparada.
   la sesión del dueño está abierta. Sin datos bancarios en la app.
 - El reclamo lo hace Héctor en su celular (botón «👑 Soy el dueño»);
   nadie más debe tocarlo antes.
+
+## v1.8 REGALOS: códigos de regalo 🎁
+
+- Tabla `robots_codigos_regalo` (código `HV-XXXX-XXXX`, plan
+  vecino/familia/negocio, días —`null` = sin vencimiento—, usos máximos,
+  usos, nota de para quién es, activo, creado) con RLS y **sin acceso
+  público directo**. Ejecutada y verificada en el servidor compartido
+  el 2026-12-29, sin tocar tablas de otras apps.
+- RPCs: `robots_generar_codigo` / `robots_listar_codigos` /
+  `robots_apagar_codigo` (solo con el PIN del dueño verificado en
+  servidor) y `robots_canjear_codigo` (atómico con `for update`: un
+  código no se reusa más de sus usos; devuelve plan, días y vencimiento).
+- En la app: el dueño genera en su panel 👑 (plan, duración
+  30 días/6 meses/1 año/sin vencimiento, usos y nota), copia o manda por
+  WhatsApp con mensaje listo, ve la lista y apaga códigos. La familia
+  canjea en Mi perfil → «🎁 Tengo un código de regalo» y el plan queda
+  gratis guardado en su perfil con su vencimiento. Todo sigue gratis en
+  prueba; sin datos bancarios.
